@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="asistencia" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="83658510-2556-41cd-9232-dc07d18c8a0b">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<style name="Crosstab Data Text" hAlign="Center"/>
+	<parameter name="inicio" class="java.sql.Timestamp"/>
+	<parameter name="fin" class="java.sql.Timestamp"/>
+	<parameter name="id_curso" class="java.lang.Integer"/>
+	<parameter name="fecha_txt" class="java.util.Date"/>
+	<queryString>
+		<![CDATA[SELECT
+     asistencia."fecha" AS asistencia_fecha,
+     asistencia."estado" AS asistencia_estado,
+     curso."nombre" AS curso_nombre,
+     curso."habilitado" AS curso_habilitado,
+     curso."profesor" AS curso_profesor,
+     cliente."ci" AS cliente_ci,
+     cliente."nombre" AS cliente_nombre,
+     curso."id" AS curso_id
+FROM
+     "public"."curso" curso INNER JOIN "public"."asistencia" asistencia ON curso."id" = asistencia."id_curso"
+     INNER JOIN "public"."cliente" cliente ON asistencia."ci_cliente" = cliente."ci"
+where curso.id=$P{id_curso} and asistencia.fecha between $P{inicio} and $P{fin} order by cliente.nombre]]>
+	</queryString>
+	<field name="asistencia_fecha" class="java.sql.Date"/>
+	<field name="asistencia_estado" class="java.lang.String"/>
+	<field name="curso_nombre" class="java.lang.String"/>
+	<field name="curso_habilitado" class="java.lang.Boolean"/>
+	<field name="curso_profesor" class="java.lang.String"/>
+	<field name="cliente_ci" class="java.lang.String"/>
+	<field name="cliente_nombre" class="java.lang.String"/>
+	<field name="curso_id" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="104" splitType="Stretch">
+			<rectangle radius="10">
+				<reportElement x="0" y="0" width="802" height="104" uuid="300036a9-505d-4a82-89f8-cacfd6e82bf2"/>
+			</rectangle>
+			<staticText>
+				<reportElement style="SubTitle" x="0" y="10" width="802" height="22" uuid="5f914ed0-a352-4f54-8f0a-3a4748b1fe18"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Lista de Asistencia]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="42" width="802" height="20" uuid="f4166af7-c243-4c84-af6f-1565769d1920"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{curso_nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="79" width="310" height="20" uuid="eedeff9e-fa71-45f0-8f7f-e01cdbb739b0"/>
+				<box leftPadding="6"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{curso_profesor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="79" width="100" height="20" uuid="a455c1e3-2f8a-4f71-90f9-bd73c5f519c3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[Profesor:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="435" y="79" width="48" height="20" uuid="76e80091-2af2-4a15-9eef-7e695e2af89e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[Desde el:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="483" y="79" width="100" height="20" uuid="7213aaae-c624-40b3-8f41-b3976fb0e473"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{inicio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="582" y="79" width="20" height="20" uuid="ae0d4170-767e-4d82-bb59-918740214503"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[al]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="602" y="79" width="100" height="20" uuid="9af1ca10-269a-4181-a3cd-91aabaa654a9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fecha_txt}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="16" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band height="6" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="3" width="802" height="1" uuid="5a50fb67-f34e-468b-bacf-e5ece982e441"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-21" y="1" width="843" height="24" forecolor="#D0B48E" backcolor="#F2EBDF" uuid="8db8e1c5-3af9-4c50-beb6-0a34ebdba370"/>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="783" y="1" width="40" height="20" forecolor="#736343" uuid="209e34b5-115e-4202-8628-bb5ec4ce5c06"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="Column header" x="703" y="1" width="80" height="20" forecolor="#736343" uuid="844bf056-63db-4891-86fc-517931aeb29e"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement style="Column header" x="22" y="1" width="197" height="20" forecolor="#736343" uuid="aeb46d5b-376f-4840-a3c5-6c6b80cca42d"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="347" splitType="Stretch">
+			<crosstab>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="802" height="347" uuid="d6f8df06-0702-47b3-8b97-33d75735a254"/>
+				<box>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<crosstabHeaderCell>
+					<cellContents>
+						<staticText>
+							<reportElement style="Crosstab Data Text" x="0" y="0" width="206" height="114" uuid="d86fe599-0f2d-4273-9877-5e9172426d15"/>
+							<textElement verticalAlignment="Middle">
+								<font isBold="true"/>
+							</textElement>
+							<text><![CDATA[NOMBRE COMPLETO]]></text>
+						</staticText>
+					</cellContents>
+				</crosstabHeaderCell>
+				<rowGroup name="cliente_nombre" width="206" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{cliente_nombre}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents backcolor="#F0FFFF" mode="Opaque">
+							<box>
+								<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textField>
+								<reportElement style="Crosstab Data Text" x="0" y="0" width="206" height="25" uuid="a6c8c543-f831-4088-b962-d94a1b136d5a"/>
+								<textElement verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$V{cliente_nombre}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents backcolor="#BFFFFF" mode="Opaque">
+							<box>
+								<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="asistencia_fecha" height="114">
+					<bucket class="java.sql.Date">
+						<bucketExpression><![CDATA[$F{asistencia_fecha}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents backcolor="#F0FFFF" mode="Opaque">
+							<box>
+								<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textField isStretchWithOverflow="true" pattern="EEEEE dd MMMMM yyyy">
+								<reportElement style="Crosstab Data Text" x="0" y="0" width="17" height="114" uuid="9d468a4b-7c8e-40ec-8dde-bb02cfe0e31e"/>
+								<textElement verticalAlignment="Middle" rotation="Left">
+									<font fontName="Arial Narrow" size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{asistencia_fecha}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents/>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="asistencia_estadoMeasure" class="java.lang.String" calculation="First">
+					<measureExpression><![CDATA[$F{asistencia_estado}]]></measureExpression>
+				</measure>
+				<crosstabCell width="17" height="25">
+					<cellContents>
+						<box>
+							<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textField isBlankWhenNull="true">
+							<reportElement style="Crosstab Data Text" x="0" y="0" width="17" height="25" uuid="f4e5401d-7772-425d-b6ab-eef335f1cd25"/>
+							<textElement verticalAlignment="Middle">
+								<font fontName="Arial Narrow" size="9"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{asistencia_estadoMeasure}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="17" height="25" rowTotalGroup="cliente_nombre">
+					<cellContents backcolor="#BFFFFF" mode="Opaque">
+						<box>
+							<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="50" columnTotalGroup="asistencia_fecha">
+					<cellContents backcolor="#BFFFFF" mode="Opaque">
+						<box>
+							<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textField>
+							<reportElement style="Crosstab Data Text" x="0" y="0" width="50" height="25" uuid="e43a0a31-3696-45a2-b598-5a0ae6b20822"/>
+							<textFieldExpression><![CDATA[$V{asistencia_estadoMeasure}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell rowTotalGroup="cliente_nombre" columnTotalGroup="asistencia_fecha">
+					<cellContents backcolor="#BFFFFF" mode="Opaque">
+						<box>
+							<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textField>
+							<reportElement style="Crosstab Data Text" x="0" y="0" width="50" height="25" uuid="2d8369cc-88b5-4599-b2d2-6b1e81d323a9"/>
+							<textFieldExpression><![CDATA[$V{asistencia_estadoMeasure}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,657 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package modulos.pedidos;
+
+import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
+import modelo.clases.Pedido;
+import modelo.clases.PedidoAlimento;
+import modulos.informes.Reportes;
+import modulos.inicio.Instancias;
+
+import org.edisoncor.gui.util.WindowDragger;
+import recursos.Util;
+
+/**
+ *
+ * @author Lui
+ */
+public final class JD_Estado_Alimento extends javax.swing.JDialog {
+
+    /**
+     * Creates new form JD_EditarUsuario
+     *
+     */
+    Pedido pedido;
+    PedidoAlimento pedido_alimento;
+
+    public JD_Estado_Alimento(PedidoAlimento p) {
+        super(Instancias.padre, true);
+        try {
+            if (p.getPedido() != null) {
+                p = Instancias.pedidos_db.getPedidoAlimento(p.getPedido(), p.getAlimentoCocina());
+
+            }
+            this.pedido = p.getPedido();
+            pedido_alimento = p;
+
+            initComponents();
+            setBackground(new Color(0, 0, 0, 0));
+            WindowDragger wd = new WindowDragger(this, this);
+            setLocationRelativeTo(null);
+            defecto();
+        } catch (Exception e) {
+            Util.error(e, "Error al crear jd_editar estado alimento ");
+        }
+    }
+
+    public void cargar_pedido() {
+//        SwingWorker tarea = new SwingWorker() {
+//            @Override
+//            protected Object doInBackground() throws Exception {
+//
+        try {
+            jLabel3.setText(pedidoAlimento1.getAlimentoCocina().getCategoria() + " / " + pedidoAlimento1.getAlimentoCocina().getNombre());
+            String num = pedidoAlimento1.getEstado() == null ? "0" : pedidoAlimento1.getEstado().split("-")[0];
+            int entregado = Util.es_numero(num) ? Integer.parseInt(num) : 0;
+            int faltan = pedidoAlimento1.getCantidad() - entregado;
+            jTextField1_ENTREGADO.setText(num);
+            jTextField_PENDIENTE.setText(faltan + "");
+            jCheckBox1.setSelected(pedidoAlimento1.getEntregado() == null ? false : pedidoAlimento1.getEntregado());
+            refrescar_botones();
+        } catch (Exception e) {
+            Util.error(e, "Error al cargar detalle pedido alimento");
+        }
+//                return null;
+//            }
+//        };
+//        tarea.run();
+    }
+
+    public void guardar() {
+        jCheckBox1.setSelected(pedidoAlimento1.getEntregado());
+        if (pedido != null) {
+            Instancias.pedidos_db.actualizar_Pedido_Alimento(pedidoAlimento1);
+        } else {
+            Instancias.jp_ventas.get_Cesta().actualizar_detalle(pedidoAlimento1);
+        }
+        this.dispose();
+    }
+
+    public void modificar(boolean aumentar) {
+        try {
+
+            String num = pedidoAlimento1.getEstado() == null ? "0" : pedidoAlimento1.getEstado().split("-")[0];
+
+            int entregado = Util.es_numero(num) ? Integer.parseInt(num) : 0;
+
+            entregado += aumentar ? 1 : (-1);
+            pedidoAlimento1.setEstado(entregado + "- Entregado");
+            refrescar_botones();
+            if (pedido != null) {
+                Instancias.pedidos_db.actualizar_Pedido_Alimento(pedidoAlimento1);
+            }
+            Instancias.jp_ventas.get_Cesta().actualizar_detalle(pedidoAlimento1);
+
+            cargar_pedido();
+
+        } catch (Exception e) {
+            Util.error(e, "Error al modificar entrega");
+        }
+    }
+
+    public void refrescar_botones() {
+        try {
+            String num = pedidoAlimento1.getEstado() == null ? "0" : pedidoAlimento1.getEstado().split("-")[0];
+
+            int entregado = Util.es_numero(num) ? Integer.parseInt(num) : 0;
+            jButton_AGREGAR.setEnabled(entregado < pedidoAlimento1.getCantidad());
+            jButton_DISMINUIR.setEnabled(entregado >= 1);
+            pedidoAlimento1.setEntregado(entregado == pedidoAlimento1.getCantidad());
+            jCheckBox1.setSelected(pedidoAlimento1.getEntregado());
+
+        } catch (Exception e) {
+            Util.error(e, "Error al refrescar botones");
+        }
+
+    }
+
+    public void defecto() {
+        try {
+            doLayout();
+            cargar_pedido();
+            refrescar_botones();
+        } catch (Exception e) {
+        }
+    }
+
+    public void imprimir_tiket() {
+        try {
+
+            this.dispose();
+            List<Integer> sel = new ArrayList<>();
+            sel.add(pedidoAlimento1.getAlimentoCocina().getId());
+            new Reportes().Mostrar_Pedido_Cocina(pedido, sel);
+        } catch (Exception e) {
+            Util.error(e, "Error al buscar cliente o pedido ..." + e.toString());
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings(value = "unchecked")
+
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        bindingGroup = new org.jdesktop.beansbinding.BindingGroup();
+
+        pedidoAlimento1 = pedido_alimento!=null?pedido_alimento:new modelo.clases.PedidoAlimento();
+        panelRound1 = new org.edisoncor.gui.panel.PanelRound();
+        jocHyperlink3 = new com.xzq.osc.JocHyperlink();
+        jLabel4 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel_PENDIENTE = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jTextField1_ENTREGADO = new javax.swing.JTextField();
+        jTextField_PENDIENTE = new javax.swing.JTextField();
+        jButton_AGREGAR = new javax.swing.JButton();
+        jTextField3 = new javax.swing.JTextField();
+        jSeparator1 = new javax.swing.JSeparator();
+        jLabel_TOTAL = new javax.swing.JLabel();
+        jButton_DISMINUIR = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextPane1 = new javax.swing.JTextPane();
+        jCheckBox1 = new javax.swing.JCheckBox();
+        jocHyperlink2 = new com.xzq.osc.JocHyperlink();
+        jocHyperlink4 = new com.xzq.osc.JocHyperlink();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setAlwaysOnTop(true);
+        setUndecorated(true);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
+
+        panelRound1.setColorDeBorde(new java.awt.Color(255, 153, 0));
+        panelRound1.setColorDeSegundoBorde(new java.awt.Color(204, 204, 0));
+        panelRound1.setColorPrimario(new java.awt.Color(255, 255, 255));
+        panelRound1.setColorSecundario(new java.awt.Color(238, 213, 188));
+
+        jocHyperlink3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/img/productos/cancel_48px.png"))); // NOI18N
+        jocHyperlink3.setText(" ");
+        jocHyperlink3.setUnvisitColor(new java.awt.Color(153, 51, 0));
+        jocHyperlink3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jocHyperlink3ActionPerformed(evt);
+            }
+        });
+
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(204, 51, 0));
+        jLabel4.setText("Estado pedido Cocina");
+
+        jPanel1.setOpaque(false);
+
+        jLabel1.setText("ENTREGADO");
+
+        jLabel_PENDIENTE.setForeground(new java.awt.Color(255, 102, 51));
+        jLabel_PENDIENTE.setText("PENDIENTE");
+
+        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel3.setText("Descripción");
+
+        jTextField1_ENTREGADO.setEditable(false);
+        jTextField1_ENTREGADO.setFont(new java.awt.Font("Arial Narrow", 0, 50)); // NOI18N
+        jTextField1_ENTREGADO.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        jTextField1_ENTREGADO.setText("0");
+        jTextField1_ENTREGADO.setBorder(null);
+        jTextField1_ENTREGADO.setOpaque(false);
+
+        jTextField_PENDIENTE.setEditable(false);
+        jTextField_PENDIENTE.setFont(new java.awt.Font("Arial Narrow", 0, 50)); // NOI18N
+        jTextField_PENDIENTE.setForeground(new java.awt.Color(255, 102, 0));
+        jTextField_PENDIENTE.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        jTextField_PENDIENTE.setText("0");
+        jTextField_PENDIENTE.setBorder(null);
+        jTextField_PENDIENTE.setOpaque(false);
+
+        jButton_AGREGAR.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/img/productos/24/add_24px.png"))); // NOI18N
+        jButton_AGREGAR.setBorderPainted(false);
+        jButton_AGREGAR.setContentAreaFilled(false);
+        jButton_AGREGAR.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton_AGREGAR.setFocusPainted(false);
+        jButton_AGREGAR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton_AGREGARActionPerformed(evt);
+            }
+        });
+
+        jTextField3.setEditable(false);
+        jTextField3.setFont(new java.awt.Font("Arial Narrow", 0, 50)); // NOI18N
+        jTextField3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        jTextField3.setBorder(null);
+        jTextField3.setOpaque(false);
+
+        org.jdesktop.beansbinding.Binding binding = org.jdesktop.beansbinding.Bindings.createAutoBinding(org.jdesktop.beansbinding.AutoBinding.UpdateStrategy.READ_WRITE, pedidoAlimento1, org.jdesktop.beansbinding.ELProperty.create("${cantidad}"), jTextField3, org.jdesktop.beansbinding.BeanProperty.create("text"));
+        binding.setSourceNullValue("0");
+        bindingGroup.addBinding(binding);
+
+        jTextField3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField3ActionPerformed(evt);
+            }
+        });
+
+        jLabel_TOTAL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel_TOTAL.setText("TOTAL");
+
+        jButton_DISMINUIR.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/img/productos/24/minus_24px.png"))); // NOI18N
+        jButton_DISMINUIR.setBorderPainted(false);
+        jButton_DISMINUIR.setContentAreaFilled(false);
+        jButton_DISMINUIR.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButton_DISMINUIR.setFocusPainted(false);
+        jButton_DISMINUIR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton_DISMINUIRActionPerformed(evt);
+            }
+        });
+
+        jLabel2.setText("Observación:");
+
+        binding = org.jdesktop.beansbinding.Bindings.createAutoBinding(org.jdesktop.beansbinding.AutoBinding.UpdateStrategy.READ_WRITE, pedidoAlimento1, org.jdesktop.beansbinding.ELProperty.create("${observacion}"), jTextPane1, org.jdesktop.beansbinding.BeanProperty.create("text"));
+        bindingGroup.addBinding(binding);
+
+        jScrollPane1.setViewportView(jTextPane1);
+
+        jCheckBox1.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jCheckBox1.setText("Entregado");
+        jCheckBox1.setEnabled(false);
+        jCheckBox1.setOpaque(false);
+
+        binding = org.jdesktop.beansbinding.Bindings.createAutoBinding(org.jdesktop.beansbinding.AutoBinding.UpdateStrategy.READ_WRITE, pedidoAlimento1, org.jdesktop.beansbinding.ELProperty.create("${entregado}"), jCheckBox1, org.jdesktop.beansbinding.BeanProperty.create("selected"));
+        binding.setSourceNullValue(false);
+        bindingGroup.addBinding(binding);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jCheckBox1))
+                    .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jButton_DISMINUIR, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jTextField1_ENTREGADO)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton_AGREGAR, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(51, 51, 51)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel_PENDIENTE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jTextField_PENDIENTE))
+                        .addGap(59, 59, 59)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel_TOTAL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jTextField3))
+                        .addGap(46, 46, 46)))
+                .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(30, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jCheckBox1))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jTextField1_ENTREGADO, javax.swing.GroupLayout.DEFAULT_SIZE, 72, Short.MAX_VALUE)
+                            .addComponent(jButton_DISMINUIR, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel_PENDIENTE)
+                            .addComponent(jLabel_TOTAL)))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jTextField3, javax.swing.GroupLayout.DEFAULT_SIZE, 72, Short.MAX_VALUE)
+                        .addComponent(jTextField_PENDIENTE))
+                    .addComponent(jButton_AGREGAR, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(15, 15, 15)
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)))
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        jocHyperlink2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/img/productos/mix/print_48px.png"))); // NOI18N
+        jocHyperlink2.setText("Imprimir ");
+        jocHyperlink2.setUnvisitColor(new java.awt.Color(255, 102, 0));
+        jocHyperlink2.setVisitedColor(new java.awt.Color(255, 102, 0));
+        jocHyperlink2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jocHyperlink2ActionPerformed(evt);
+            }
+        });
+
+        jocHyperlink4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/img/productos/mix/checked_48px.png"))); // NOI18N
+        jocHyperlink4.setText("Guardar");
+        jocHyperlink4.setUnvisitColor(new java.awt.Color(255, 102, 0));
+        jocHyperlink4.setVisitedColor(new java.awt.Color(255, 102, 0));
+        jocHyperlink4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jocHyperlink4ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout panelRound1Layout = new javax.swing.GroupLayout(panelRound1);
+        panelRound1.setLayout(panelRound1Layout);
+        panelRound1Layout.setHorizontalGroup(
+            panelRound1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelRound1Layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 15, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelRound1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jocHyperlink3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelRound1Layout.createSequentialGroup()
+                .addGap(46, 46, 46)
+                .addComponent(jocHyperlink2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(65, 65, 65)
+                .addComponent(jocHyperlink4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        panelRound1Layout.setVerticalGroup(
+            panelRound1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelRound1Layout.createSequentialGroup()
+                .addGroup(panelRound1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jocHyperlink3, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelRound1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jocHyperlink2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jocHyperlink4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(panelRound1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(32, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(panelRound1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 24, Short.MAX_VALUE))
+        );
+
+        bindingGroup.bind();
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jocHyperlink3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jocHyperlink3ActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_jocHyperlink3ActionPerformed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        // TODO add your handling code here:
+//        defecto();
+    }//GEN-LAST:event_formWindowOpened
+
+    private void jocHyperlink2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jocHyperlink2ActionPerformed
+        // TODO add your handling code here:
+        imprimir_tiket();
+    }//GEN-LAST:event_jocHyperlink2ActionPerformed
+
+    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField3ActionPerformed
+
+    private void jButton_AGREGARActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_AGREGARActionPerformed
+        // TODO add your handling code here:
+        modificar(true);
+    }//GEN-LAST:event_jButton_AGREGARActionPerformed
+
+    private void jButton_DISMINUIRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_DISMINUIRActionPerformed
+        // TODO add your handling code here:
+        modificar(false);
+    }//GEN-LAST:event_jButton_DISMINUIRActionPerformed
+
+    private void jocHyperlink4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jocHyperlink4ActionPerformed
+        // TODO add your handling code here:
+        guardar();
+    }//GEN-LAST:event_jocHyperlink4ActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(JD_Estado_Alimento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(JD_Estado_Alimento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(JD_Estado_Alimento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(JD_Estado_Alimento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+
+        /* Create and display the dialog */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+//                JD_Editar_Usuario dialog = new JD_Editar_Usuario(new javax.swing.JFrame(), true);
+//                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+//                    @Override
+//                    public void windowClosing(java.awt.event.WindowEvent e) {
+//                        System.exit(0);
+//                    }
+//                });
+//                dialog.setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton_AGREGAR;
+    private javax.swing.JButton jButton_DISMINUIR;
+    private javax.swing.JCheckBox jCheckBox1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel_PENDIENTE;
+    private javax.swing.JLabel jLabel_TOTAL;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JTextField jTextField1_ENTREGADO;
+    private javax.swing.JTextField jTextField3;
+    private javax.swing.JTextField jTextField_PENDIENTE;
+    private javax.swing.JTextPane jTextPane1;
+    private com.xzq.osc.JocHyperlink jocHyperlink2;
+    private com.xzq.osc.JocHyperlink jocHyperlink3;
+    private com.xzq.osc.JocHyperlink jocHyperlink4;
+    private org.edisoncor.gui.panel.PanelRound panelRound1;
+    private modelo.clases.PedidoAlimento pedidoAlimento1;
+    private org.jdesktop.beansbinding.BindingGroup bindingGroup;
+    // End of variables declaration//GEN-END:variables
+}

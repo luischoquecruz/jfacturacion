@@ -1,0 +1,372 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package modulos.reservas;
+
+import java.awt.Color;
+import java.sql.Time;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import javax.swing.JFrame;
+import javax.swing.SwingWorker;
+import javax.swing.table.DefaultTableModel;
+import modelo.clases.CuartoPrivado;
+import modelo.clases.Reserva;
+import modulos.inicio.Instancias;
+import recursos.Util;
+
+/**
+ *
+ * @author Luis
+ */
+public final class JD_Lista_reservas extends javax.swing.JDialog {
+
+    /**
+     * Creates new form JD_Lista_reservas
+     */
+    List<CuartoPrivado> cuartos = Instancias.cuartos_db.listar_todos();
+//    List<CuartoPrivado> cuartos = new ArrayList<>();
+    List<Reserva> reservas = new ArrayList<>();
+    boolean ocupado = false;
+
+    public JD_Lista_reservas() {
+        super(new JFrame(), true);
+        initComponents();
+        setLocationRelativeTo(null);
+        cargar();
+        mostrar_turnos();
+    }
+
+    public JD_Lista_reservas(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
+        initComponents();
+        mostrar_turnos();
+        setLocationRelativeTo(null);
+    }
+
+    public void cargar() {
+
+        SwingWorker tarea = new SwingWorker() {
+            @Override
+            protected Object doInBackground() throws Exception {
+                try {
+                    jTable1.clearSelection();
+                    while (ocupado) {
+                        Thread.sleep(200);
+                    }
+                    ocupado = true;
+                    Date fecha = jXDatePicker1.getDate();
+                    reservas = Instancias.cuartos_db.listar_Reservas(fecha);
+
+                    DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+                    modelo.setRowCount(cuartos.size());
+
+                    int fila = -1;
+                    for (CuartoPrivado u : cuartos) {
+                        fila++;
+                        modelo.setValueAt(Util.Html(u.getId() + "", Color.black, false, false, true, 20), fila, 0);
+                        for (int col = 1; col < modelo.getColumnCount(); col++) {
+                            modelo.setValueAt(get_valor(col, u.getId()), fila, col);
+                        }
+                    }
+                } catch (Exception e) {
+                    ocupado = false;
+                    Util.error(e, "Error al cargar los datos de los cuartos privados..." + e.toString());
+                }
+                ocupado = false;//se asigna la clase finalizada
+
+                return null;
+            }
+        };
+        tarea.run();
+    }
+
+    public String get_valor(int columna, int id_cuarto) {
+        String conten = "";
+        int hr_col = Integer.parseInt(jTable1.getColumnName(columna));
+
+        for (Reserva r : reservas) {
+
+            if (r.getCuartoPrivado().getId() == id_cuarto) {
+                int hr_ini = Util.get_Hora(r.getReservaPK().getHrInicio());
+                int hr_fin = Util.get_Hora(r.getHrFinal());
+                Util.log("reserva hr inicio:" + hr_ini + " hr final:" + hr_fin);
+                if ((hr_ini == hr_col || hr_fin == hr_col) || ((hr_col >= hr_ini && hr_col <= hr_fin))) {
+                    conten += hr_ini+":"+Util.get_Minutos(r.getReservaPK().getHrInicio()) + " - " +hr_fin+":"+Util.get_Minutos(r.getHrFinal()) + "<br>";
+                }
+            }
+        }
+        if (conten.isEmpty()) {
+            return "";
+        } else {
+            conten = "<html>" + conten.substring(0, conten.length() - 4) + "</html>";
+        }
+        Util.log(hr_col + " tiene :" + conten);
+        return conten;
+    }
+
+    public void mostrar_turnos() {
+
+        boolean am = jCheckBox1.isSelected();
+        boolean pm = jCheckBox2.isSelected();
+        boolean noche = jCheckBox3.isSelected();
+        try {
+            DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+
+            for (int col = 1; col < modelo.getColumnCount(); col++) {
+                Util.dimensionar(jTable1, col, 100, 100);
+                if (!am && (col >= 1 && col <= 6)) {
+                    Util.dimensionar(jTable1, col, 0, 0);
+                } else if (!pm && (col >= 7 && col <= 12)) {
+                    Util.dimensionar(jTable1, col, 0, 0);
+                } else if (!noche && (col >= 13)) {
+                    Util.dimensionar(jTable1, col, 0, 0);
+                }
+            }
+
+        } catch (Exception e) {
+            Util.error(e, "Error al mostrar turnos..");
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jXDatePicker1 = new org.jdesktop.swingx.JXDatePicker();
+        jCheckBox1 = new javax.swing.JCheckBox();
+        jCheckBox2 = new javax.swing.JCheckBox();
+        jCheckBox3 = new javax.swing.JCheckBox();
+        jocHyperlink1 = new com.xzq.osc.JocHyperlink();
+        jocHyperlink2 = new com.xzq.osc.JocHyperlink();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Cuartos", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"
+            }
+        ));
+        jTable1.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        jTable1.setColumnSelectionAllowed(true);
+        jTable1.setGridColor(new java.awt.Color(204, 102, 0));
+        jTable1.setOpaque(false);
+        jTable1.setRowHeight(80);
+        jTable1.setShowVerticalLines(false);
+        jTable1.setSurrendersFocusOnKeystroke(true);
+        Util.dimensionar(jTable1, 0, 10, 150);
+        jScrollPane1.setViewportView(jTable1);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 910, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 464, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        jLabel1.setText("Fecha:");
+
+        jXDatePicker1.setDate(Util.get_Fecha_Server());
+        jXDatePicker1.setFormats(new String[]{"EEEE dd 'de' MMMM 'del' yyyy"});
+        jXDatePicker1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jXDatePicker1ActionPerformed(evt);
+            }
+        });
+
+        jCheckBox1.setText("Turno Mañana");
+        jCheckBox1.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                jCheckBox1StateChanged(evt);
+            }
+        });
+
+        jCheckBox2.setText("Turno Tarde");
+        jCheckBox2.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                jCheckBox2StateChanged(evt);
+            }
+        });
+
+        jCheckBox3.setSelected(true);
+        jCheckBox3.setText("Turno Noche");
+        jCheckBox3.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                jCheckBox3StateChanged(evt);
+            }
+        });
+
+        jocHyperlink1.setText("+ Reserva");
+
+        jocHyperlink2.setText("Editar");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jXDatePicker1, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jCheckBox1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jCheckBox2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jCheckBox3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jocHyperlink2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jocHyperlink1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jXDatePicker1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1)
+                    .addComponent(jCheckBox1)
+                    .addComponent(jCheckBox2)
+                    .addComponent(jCheckBox3)
+                    .addComponent(jocHyperlink1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jocHyperlink2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(13, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jCheckBox1StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_jCheckBox1StateChanged
+        // TODO add your handling code here:
+        if (this.isVisible()) {
+            mostrar_turnos();
+        }
+    }//GEN-LAST:event_jCheckBox1StateChanged
+
+    private void jCheckBox2StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_jCheckBox2StateChanged
+        // TODO add your handling code here:
+        if (this.isVisible()) {
+            mostrar_turnos();
+        }
+    }//GEN-LAST:event_jCheckBox2StateChanged
+
+    private void jCheckBox3StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_jCheckBox3StateChanged
+        // TODO add your handling code here:
+        if (this.isVisible()) {
+            mostrar_turnos();
+        }
+    }//GEN-LAST:event_jCheckBox3StateChanged
+
+    private void jXDatePicker1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jXDatePicker1ActionPerformed
+        // TODO add your handling code here:
+        cargar();
+    }//GEN-LAST:event_jXDatePicker1ActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(JD_Lista_reservas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(JD_Lista_reservas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(JD_Lista_reservas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(JD_Lista_reservas.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the dialog */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                JD_Lista_reservas dialog = new JD_Lista_reservas(new javax.swing.JFrame(), true);
+                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowClosing(java.awt.event.WindowEvent e) {
+                        System.exit(0);
+                    }
+                });
+                dialog.setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JCheckBox jCheckBox1;
+    private javax.swing.JCheckBox jCheckBox2;
+    private javax.swing.JCheckBox jCheckBox3;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private org.jdesktop.swingx.JXDatePicker jXDatePicker1;
+    private com.xzq.osc.JocHyperlink jocHyperlink1;
+    private com.xzq.osc.JocHyperlink jocHyperlink2;
+    // End of variables declaration//GEN-END:variables
+}

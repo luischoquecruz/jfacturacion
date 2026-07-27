@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ventas" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a312e47-deb0-44bc-aea3-9434e2a1a990">
+	<property name="ireport.zoom" value="1.6105100000000012"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<style name="fila" hAlign="Center" fontName="Arial Narrow" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{pedido_historial_estado}.equals("Eliminado")]]></conditionExpression>
+			<style forecolor="#CC3300" isUnderline="false" isStrikeThrough="true"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{pedido_historial_estado}.equals("Reducido")]]></conditionExpression>
+			<style forecolor="#009900" fontName="Arial Narrow" isBold="false" isItalic="false" isStrikeThrough="false"/>
+		</conditionalStyle>
+	</style>
+	<subDataset name="HISTORIAL" uuid="5c716c79-a4ab-4ea8-9974-80300e005530">
+		<parameter name="pedido_id" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[SELECT
+     pedido_historial."fecha" AS pedido_historial_fecha,
+     pedido_historial."descripcion" AS pedido_historial_descripcion,
+     pedido_historial."cantidad" AS pedido_historial_cantidad,
+     pedido_historial."subtotal" AS pedido_historial_subtotal,
+     pedido_historial."tipo" AS pedido_historial_tipo,
+     pedido_historial."id_usuario" AS pedido_historial_id_usuario,
+     pedido_historial."id_pedido" AS pedido_historial_id_pedido,
+     pedido_historial."estado" AS pedido_historial_estado
+FROM
+     "public"."pedido_historial" pedido_historial
+WHERE
+     id_pedido = $P{pedido_id}]]>
+		</queryString>
+		<field name="pedido_historial_fecha" class="java.sql.Timestamp"/>
+		<field name="pedido_historial_descripcion" class="java.lang.String"/>
+		<field name="pedido_historial_cantidad" class="java.lang.Float"/>
+		<field name="pedido_historial_subtotal" class="java.lang.Float"/>
+		<field name="pedido_historial_tipo" class="java.lang.String"/>
+		<field name="pedido_historial_id_usuario" class="java.lang.String"/>
+		<field name="pedido_historial_id_pedido" class="java.lang.Integer"/>
+		<field name="pedido_historial_estado" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="fecha_txt" class="java.lang.String"/>
+	<parameter name="inicio" class="java.sql.Timestamp"/>
+	<parameter name="fin" class="java.sql.Timestamp"/>
+	<queryString>
+		<![CDATA[SELECT
+     usuario."id" AS usuario_id,
+     cliente."ci" AS cliente_ci,
+     cliente."nombre" AS cliente_nombre,
+     venta."fecha" AS venta_fecha,
+     venta."descripcion" AS venta_descripcion,
+     venta."cantidad" AS venta_cantidad,
+     venta."precio" AS venta_precio,
+     venta."descuento" AS venta_descuento,
+     venta."subtotal" AS venta_subtotal,
+     venta."tipo" AS venta_tipo,
+     venta."posicion" AS venta_posicion,
+     venta."utilidad" AS venta_utilidad,
+     venta."compras" AS venta_compras,
+     pedido."tiquete" AS pedido_tiquete,
+     venta."id_pedido" AS venta_id_pedido
+FROM
+     "public"."usuario" usuario INNER JOIN "public"."pedido" pedido ON usuario."id" = pedido."id_usuario"
+     INNER JOIN "public"."cliente" cliente ON pedido."ci_cliente" = cliente."ci"
+     INNER JOIN "public"."venta" venta ON pedido."id" = venta."id_pedido"
+
+WHERE venta.fecha between $P{inicio}::DATE and $P{fin}::DATE ORDER BY venta.fecha asc]]>
+	</queryString>
+	<field name="usuario_id" class="java.lang.String"/>
+	<field name="cliente_ci" class="java.lang.String"/>
+	<field name="cliente_nombre" class="java.lang.String"/>
+	<field name="venta_fecha" class="java.sql.Timestamp"/>
+	<field name="venta_descripcion" class="java.lang.String"/>
+	<field name="venta_cantidad" class="java.lang.Float"/>
+	<field name="venta_precio" class="java.lang.Float"/>
+	<field name="venta_descuento" class="java.lang.Float"/>
+	<field name="venta_subtotal" class="java.lang.Float"/>
+	<field name="venta_tipo" class="java.lang.String"/>
+	<field name="venta_posicion" class="java.lang.Integer"/>
+	<field name="venta_utilidad" class="java.lang.Float"/>
+	<field name="venta_compras" class="java.lang.String"/>
+	<field name="pedido_tiquete" class="java.lang.Integer"/>
+	<field name="venta_id_pedido" class="java.lang.Integer"/>
+	<variable name="venta_subtotal_1" class="java.lang.Float" resetType="Group" resetGroup="venta_id_pedido" calculation="Sum">
+		<variableExpression><![CDATA[$F{venta_subtotal}]]></variableExpression>
+	</variable>
+	<variable name="venta_subtotal_2" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[$F{venta_subtotal}]]></variableExpression>
+	</variable>
+	<group name="venta_id_pedido">
+		<groupExpression><![CDATA[$F{venta_id_pedido}]]></groupExpression>
+		<groupHeader>
+			<band height="37">
+				<frame>
+					<reportElement mode="Opaque" x="-21" y="7" width="843" height="24" forecolor="#B89F7D" backcolor="#F2EBDF" uuid="ff1152e6-5cd6-43b0-88d0-d1f83c6cc6a4"/>
+					<rectangle>
+						<reportElement mode="Opaque" x="11" y="0" width="11" height="24" backcolor="#736343" uuid="d040d451-9361-45a2-b967-d499247b239b"/>
+						<graphicElement>
+							<pen lineWidth="0.0"/>
+						</graphicElement>
+					</rectangle>
+					<textField>
+						<reportElement style="SubTitle" x="32" y="0" width="81" height="24" forecolor="#736343" uuid="4f389e86-90c9-4d9b-a44f-4405b93ae766"/>
+						<textElement verticalAlignment="Middle">
+							<font size="9" isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA["Tiquete N° "+$F{pedido_tiquete}]]></textFieldExpression>
+					</textField>
+					<textField isStretchWithOverflow="true" pattern="dd/MM/yyyy h.mm a">
+						<reportElement style="Detail" x="113" y="0" width="137" height="24" uuid="f87ef040-51fc-43d1-8813-b44b07d3d5db"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Arial Narrow"/>
+						</textElement>
+						<textFieldExpression><![CDATA[$F{venta_fecha}]]></textFieldExpression>
+					</textField>
+					<staticText>
+						<reportElement x="633" y="0" width="100" height="24" forecolor="#736343" uuid="8632340e-8275-4c46-9450-1422aa8d0346"/>
+						<textElement textAlignment="Right" verticalAlignment="Middle">
+							<font fontName="Arial" size="14" isItalic="true"/>
+						</textElement>
+						<text><![CDATA[TOTAL:]]></text>
+					</staticText>
+					<textField evaluationTime="Group" evaluationGroup="venta_id_pedido">
+						<reportElement x="734" y="0" width="88" height="24" forecolor="#736343" uuid="ee39babe-859f-4f62-8fd0-6ea32c4775e6"/>
+						<textElement textAlignment="Center" verticalAlignment="Middle">
+							<font fontName="Arial" size="14" isBold="true" isItalic="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA[$V{venta_subtotal_1}]]></textFieldExpression>
+					</textField>
+					<textField isStretchWithOverflow="true">
+						<reportElement style="Detail" x="250" y="0" width="287" height="24" uuid="f75187b1-6751-4e8a-aeff-19e504973f0e"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Arial Narrow"/>
+						</textElement>
+						<textFieldExpression><![CDATA["( "+$F{cliente_ci}+" - "+$F{cliente_nombre}+" )"]]></textFieldExpression>
+					</textField>
+					<textField isStretchWithOverflow="true">
+						<reportElement style="Detail" x="537" y="0" width="149" height="24" uuid="66b5911b-b63e-4755-bd63-35f035f54adc"/>
+						<textElement verticalAlignment="Middle"/>
+						<textFieldExpression><![CDATA["Usr: "+$F{usuario_id}]]></textFieldExpression>
+					</textField>
+				</frame>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="37">
+				<frame>
+					<reportElement stretchType="RelativeToTallestObject" x="209" y="0" width="593" height="37" isRemoveLineWhenBlank="true" uuid="5927efb8-fab9-4e5c-9d11-d22449218bbe"/>
+					<componentElement>
+						<reportElement key="table" stretchType="RelativeToBandHeight" x="20" y="0" width="573" height="32" uuid="254375ff-bc8f-4d78-a97d-3b0dc7158775"/>
+						<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+							<datasetRun subDataset="HISTORIAL" uuid="a370fcb0-df3b-4855-8d51-ccb57e1e63fc">
+								<datasetParameter name="pedido_id">
+									<datasetParameterExpression><![CDATA[$F{venta_id_pedido}]]></datasetParameterExpression>
+								</datasetParameter>
+								<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+							</datasetRun>
+							<jr:column width="51" uuid="ecc42b47-2ae4-4a55-b7fc-f06423fc076e">
+								<jr:columnHeader height="24" rowSpan="1">
+									<staticText>
+										<reportElement x="4" y="0" width="47" height="21" uuid="b1e402da-5729-417e-a5f3-083114ca2d60"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<text><![CDATA[Hora]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell height="16" rowSpan="1">
+									<textField isStretchWithOverflow="true" pattern="h.mm a">
+										<reportElement style="fila" x="4" y="0" width="47" height="15" uuid="29b57317-ebb7-43bc-afef-2a3c80375cfe"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{pedido_historial_fecha}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="186" uuid="d85b9016-380b-4d27-9d9e-9f892686d05f">
+								<jr:columnHeader height="24" rowSpan="1">
+									<staticText>
+										<reportElement x="0" y="0" width="186" height="21" uuid="7f66220f-6c67-4b4b-9767-71b6d73fabc1"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<text><![CDATA[Descripción]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell height="16" rowSpan="1">
+									<textField>
+										<reportElement style="fila" x="0" y="0" width="186" height="15" uuid="bc8b0a55-5fee-4575-a55f-0570a2216526"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{pedido_historial_estado}+": "+$F{pedido_historial_descripcion}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="51" uuid="6040eb4e-8c9e-40bf-a679-288747732d42">
+								<jr:columnHeader height="24" rowSpan="1">
+									<staticText>
+										<reportElement x="0" y="0" width="50" height="21" uuid="6c4b800a-49cc-41c7-aed2-f972fca7bb13"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<text><![CDATA[Cant]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell height="16" rowSpan="1">
+									<textField>
+										<reportElement style="fila" x="0" y="0" width="50" height="15" uuid="3a70e91c-359a-4c6f-808b-6bb6fe702eab"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{pedido_historial_cantidad}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="52" uuid="c83a0ca6-162f-4407-9893-847a3b86403f">
+								<jr:columnHeader height="24" rowSpan="1">
+									<staticText>
+										<reportElement x="0" y="0" width="51" height="21" uuid="e6e28673-9689-4b04-9765-8306b6e4119f"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<text><![CDATA[Sub Total]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell height="16" rowSpan="1">
+									<textField>
+										<reportElement style="fila" x="0" y="0" width="51" height="15" uuid="e8695672-03f8-4e8d-b647-d415ea66d45f"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{pedido_historial_subtotal}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+							<jr:column width="90" uuid="a2ab98bb-4a64-4b64-9a7f-9be5f39662a0">
+								<jr:columnHeader height="24" rowSpan="1">
+									<staticText>
+										<reportElement x="0" y="0" width="90" height="21" uuid="38f9ad26-5ed7-4e5d-8a4e-cd815fdc4908"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<text><![CDATA[Usuario]]></text>
+									</staticText>
+								</jr:columnHeader>
+								<jr:detailCell height="16" rowSpan="1">
+									<textField>
+										<reportElement style="fila" x="0" y="0" width="90" height="15" uuid="187a4f53-cbd8-44d5-be7d-f2c0695ea289"/>
+										<textElement textAlignment="Center" verticalAlignment="Middle">
+											<font fontName="Arial Narrow"/>
+										</textElement>
+										<textFieldExpression><![CDATA[$F{pedido_historial_id_usuario}]]></textFieldExpression>
+									</textField>
+								</jr:detailCell>
+							</jr:column>
+						</jr:table>
+					</componentElement>
+				</frame>
+				<rectangle radius="10">
+					<reportElement stretchType="RelativeToTallestObject" mode="Transparent" x="229" y="0" width="573" height="37" uuid="cd3b6c3d-d780-4a0f-b7e8-032ba38d05b2"/>
+				</rectangle>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="111" splitType="Stretch">
+			<staticText>
+				<reportElement style="Title" x="0" y="0" width="802" height="62" uuid="7d15b1d9-3f92-4795-bce3-a58b045d903c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="40" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Detalle de ventas]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="80" width="452" height="20" uuid="d1dad72b-1b1f-473d-bfe5-c63a030bdaa1"/>
+				<textFieldExpression><![CDATA[$P{fecha_txt}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="16" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="15" width="802" height="1" uuid="723be3c5-e59a-44b3-976c-4dfb3def1cff"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="1" y="0" width="266" height="15" forecolor="#736343" uuid="719f800c-cbdb-4797-bacc-706159ab5b48"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Tiquete -  Fecha]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="267" y="0" width="267" height="15" forecolor="#736343" uuid="96689241-c832-4a9f-a9d4-a8192f28b2be"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Descripción]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="534" y="1" width="89" height="15" forecolor="#736343" uuid="5b89c218-2673-4bbe-85d6-1a6ac6ab8648"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="623" y="1" width="89" height="15" forecolor="#736343" uuid="c2986f16-074a-41ad-ad59-ac4b7308de39"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Precio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="712" y="0" width="89" height="15" forecolor="#736343" uuid="cca233af-2f51-485d-b14c-9cf4a3579668"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Sub Total]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<frame>
+				<reportElement style="Row" stretchType="RelativeToBandHeight" mode="Transparent" x="0" y="0" width="802" height="15" uuid="91839676-63c5-4af4-8eaf-a74aa2cf1dcc"/>
+				<box leftPadding="0">
+					<topPen lineWidth="0.0" lineStyle="Dotted"/>
+					<leftPen lineWidth="0.0" lineStyle="Dotted"/>
+					<bottomPen lineWidth="0.0" lineStyle="Dotted"/>
+					<rightPen lineWidth="0.0" lineStyle="Dotted"/>
+				</box>
+				<textField isStretchWithOverflow="true">
+					<reportElement style="Detail" x="267" y="0" width="267" height="15" uuid="d40a782b-3853-4aa5-b5e1-a1b1bcc1d1ae"/>
+					<textElement>
+						<font fontName="Arial Narrow"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_descripcion}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement style="Detail" x="534" y="0" width="89" height="15" uuid="7d9faf63-ece0-4462-8d12-b449964dedec"/>
+					<textElement textAlignment="Center">
+						<font fontName="Arial Narrow"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_cantidad}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement style="Detail" x="623" y="0" width="89" height="15" uuid="a0a4c897-2538-4e51-9b8a-6ec86c6337b9"/>
+					<textElement textAlignment="Center">
+						<font fontName="Arial Narrow"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_precio}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement style="Detail" x="713" y="0" width="89" height="15" uuid="15d45c14-1572-4b4e-9d76-8bbe6028541f"/>
+					<textElement textAlignment="Center">
+						<font fontName="Arial Narrow"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_subtotal}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<rectangle radius="5">
+				<reportElement stretchType="RelativeToTallestObject" mode="Transparent" x="254" y="0" width="548" height="15" uuid="d986c1d9-f279-4264-9089-3ba305a6076c"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid" lineColor="#996600"/>
+				</graphicElement>
+			</rectangle>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="11" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="3" width="802" height="1" uuid="dc486ce4-e02b-43ef-9466-0bee73be28f7"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-21" y="1" width="843" height="24" forecolor="#D0B48E" backcolor="#F2EBDF" uuid="0c21400f-d929-4f38-bd01-878d1ecf26dc"/>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="783" y="1" width="40" height="20" forecolor="#736343" uuid="103738c2-bcd9-4ed8-b8b5-deebd3a90a80"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="Column header" x="703" y="1" width="80" height="20" forecolor="#736343" uuid="ae9ebf90-639e-4e9a-9eef-d5f06662d535"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement style="Column header" x="22" y="1" width="197" height="20" forecolor="#736343" uuid="bca56728-4bd4-4a46-817d-8d57b60a8ad9"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="50" splitType="Stretch">
+			<staticText>
+				<reportElement x="565" y="13" width="100" height="20" uuid="34062cf6-b6f8-4133-afdb-c55d0ee65bb5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL VENTAS: ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="665" y="13" width="136" height="20" uuid="a53db837-037d-481c-bd0c-7f580f9a90c3"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" isItalic="true" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{venta_subtotal_2}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

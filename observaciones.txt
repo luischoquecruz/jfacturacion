@@ -1,0 +1,73 @@
+1;"Registrar Ventas"
+2;"Registrar Compras"
+3;"Ver informes"
+4;"Anular Ventas"
+5;"Registrar Nuevos Productos"
+6;"Modificar Productos"
+7;"Administrar Promociones"
+8;"Registrar Nuevos Casilleros"
+9;"Modificar Casilleros"
+10;"Restablecer todos los Casilleros"
+11;"Registrar Nuevos Alimentos"
+12;"Modificar Alimentos"
+13;"Registrar Nuevos Cuartos Privados"
+14;"Modificar Cuartos Privados"
+15;"Administrar Reservar"
+16;"Administrar Usuarios"
+17;"Administrar Clientes"
+18;"Registrar Bajas"
+19;"Ver Lista de Compras"
+
+
+//---------------------------------------------------------------
+CREATE TABLE cliente
+(
+  ci character varying(12) NOT NULL,
+  nombre text,
+  telefono character varying(500),
+  direccion text,
+  visitas integer DEFAULT 0,
+  CONSTRAINT cliente_pkey PRIMARY KEY (ci)
+)
+
+CREATE TABLE venta
+(
+  id_pedido integer NOT NULL,
+  fecha timestamp without time zone NOT NULL,
+  descripcion character varying(200),
+  cantidad integer,
+  precio real,
+  descuento real,
+  subtotal real,
+  tipo character varying(200),
+  posicion integer NOT NULL,
+  utilidad real DEFAULT 0,
+  compras text,
+  CONSTRAINT venta_pkey PRIMARY KEY (id_pedido, posicion),
+  CONSTRAINT venta_id_pedido_fkey FOREIGN KEY (id_pedido)
+      REFERENCES pedido (id) MATCH SIMPLE
+      ON UPDATE CASCADE ON DELETE CASCADE
+)
+CREATE TABLE promocion
+(
+  id serial NOT NULL,
+  cantidad integer DEFAULT 3,
+  descripcion text,
+  vigente boolean DEFAULT false,
+  CONSTRAINT promocion_pkey PRIMARY KEY (id)
+)
+CREATE TABLE producto
+(
+  id serial NOT NULL,
+  nombre character varying(200),
+  descripcion text,
+  categoria character varying(200),
+  habilitado boolean,
+  cantidad integer,
+  precio real,
+  bajas integer,
+  ventas integer,
+  compras integer,
+  control_stock boolean DEFAULT false,
+  CONSTRAINT producto_pkey PRIMARY KEY (id)
+)

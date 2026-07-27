@@ -1,0 +1,23 @@
+detalle de pedidos agregar los movimientos!
+
+en informe de ventas agregar detalle de movimientos
+
+impresion en rollo de los detalles
+
+mostrar alerta para los cuartos privados!
+agregar total ventas en la pantalla de pedidos! por roles!
+
+promociones!
+
+visualizar notificaciones de pago de los cursos!
+
+en pagos agregar el campo del pago trasferencia de deposito ! personal-->propietario
+
+agregar el ROL de administrar CURSOS ---------------------------
+
+Registrar PROMOCIONES / mes cliente frecuente------ pago mensual -----
+
+
+
+
+

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="recibo_pago" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7b3b2903-4caa-414c-8d2d-e7508e4d3f33">
+	<property name="ireport.zoom" value="1.948717100000003"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="fecha" class="java.sql.Timestamp"/>
+	<parameter name="ci" class="java.lang.String"/>
+	<parameter name="id_curso" class="java.lang.Integer"/>
+	<parameter name="monto_txt" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+     pagos."fecha" AS pagos_fecha,
+     pagos."concepto" AS pagos_concepto,
+     pagos."monto" AS pagos_monto,
+     cliente."ci" AS cliente_ci,
+     cliente."nombre" AS cliente_nombre,
+     cliente."telefono" AS cliente_telefono,
+     cliente."direccion" AS cliente_direccion,
+     cliente."visitas" AS cliente_visitas,
+     cliente."fecha_registro" AS cliente_fecha_registro,
+     cliente."observacion" AS cliente_observacion,
+     curso."nombre" AS curso_nombre,
+     curso."duracion" AS curso_duracion,
+     curso."costo" AS curso_costo,
+     curso."habilitado" AS curso_habilitado,
+     curso."profesor" AS curso_profesor,
+     usuario."nombre" AS usuario_nombre,
+     usuario."cargo" AS usuario_cargo
+FROM
+     "public"."cliente" cliente INNER JOIN "public"."pagos" pagos ON cliente."ci" = pagos."ci_cliente"
+     INNER JOIN "public"."curso" curso ON pagos."id_curso" = curso."id"
+     INNER JOIN "public"."usuario" usuario ON pagos."id_usuario" = usuario."id"
+WHERE
+     pagos.fecha = $P{fecha}
+     and pagos.ci_cliente = $P{ci}
+     and pagos.id_curso = $P{id_curso}]]>
+	</queryString>
+	<field name="pagos_fecha" class="java.sql.Timestamp"/>
+	<field name="pagos_concepto" class="java.lang.String"/>
+	<field name="pagos_monto" class="java.lang.Float"/>
+	<field name="cliente_ci" class="java.lang.String"/>
+	<field name="cliente_nombre" class="java.lang.String"/>
+	<field name="cliente_telefono" class="java.lang.String"/>
+	<field name="cliente_direccion" class="java.lang.String"/>
+	<field name="cliente_visitas" class="java.lang.Integer"/>
+	<field name="cliente_fecha_registro" class="java.sql.Timestamp"/>
+	<field name="cliente_observacion" class="java.lang.String"/>
+	<field name="curso_nombre" class="java.lang.String"/>
+	<field name="curso_duracion" class="java.lang.Integer"/>
+	<field name="curso_costo" class="java.lang.Float"/>
+	<field name="curso_habilitado" class="java.lang.Boolean"/>
+	<field name="curso_profesor" class="java.lang.String"/>
+	<field name="usuario_nombre" class="java.lang.String"/>
+	<field name="usuario_cargo" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="87" splitType="Stretch">
+			<textField pattern="EEEEE dd MMMMM yyyy HH:mm">
+				<reportElement x="54" y="39" width="244" height="20" uuid="87c07c88-ce0b-4176-9f0c-2b82bc4f2b8f"/>
+				<box leftPadding="10"/>
+				<textFieldExpression><![CDATA[$F{pagos_fecha}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="572" height="20" uuid="abc54eae-5aef-484a-9dad-6ce8b53846ff"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RECIBO DE PAGO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="54" y="59" width="473" height="20" uuid="0a9ec7dd-5b28-49e8-9c11-ea864356a5e8"/>
+				<box leftPadding="10"/>
+				<textFieldExpression><![CDATA[$F{curso_nombre}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="39" width="42" height="20" uuid="d782450d-209f-44f5-9cc4-9c4cb8e53945"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Sucre ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="59" width="42" height="20" uuid="bbe46c1e-db8a-4694-85d7-12684a11dbdb"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Curso:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="12" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="160" splitType="Stretch">
+			<rectangle radius="20">
+				<reportElement mode="Transparent" x="0" y="0" width="571" height="160" uuid="5653289f-c57d-4189-844b-83c4966e7723"/>
+				<graphicElement>
+					<pen lineWidth="1.5" lineStyle="Solid" lineColor="#A55B08"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="67" y="7" width="500" height="20" uuid="532a34f6-833a-4ae9-b9e1-fcf96064c865"/>
+				<box leftPadding="10"/>
+				<textFieldExpression><![CDATA[$F{pagos_concepto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="327" y="125" width="153" height="20" uuid="b228ca48-3b04-4f1b-b112-dd158c3aaef9"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Usuario: "+$F{usuario_nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="67" y="27" width="90" height="20" uuid="4e7431a8-9d48-4d54-94f7-bb6672cfbeab"/>
+				<box leftPadding="10"/>
+				<textFieldExpression><![CDATA[$F{pagos_monto}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="5" y="7" width="62" height="20" uuid="0fc14c93-de2f-400e-9a23-66b75a174ea2"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Concepto:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="67" y="54" width="408" height="20" uuid="d8ff8904-db2f-4656-8e5d-51fa8372f261"/>
+				<box leftPadding="10"/>
+				<textFieldExpression><![CDATA[$F{cliente_nombre}+" (CI:"+$F{cliente_ci}+" )"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="15" y="54" width="52" height="20" uuid="eca8c845-ce89-4c06-9994-a3018a8063c4"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Estudiante:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="5" y="27" width="62" height="20" uuid="91c0ecf2-d60b-4ad4-a149-0c8f58e72435"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Monto(Bs.-):]]></text>
+			</staticText>
+			<line>
+				<reportElement x="57" y="127" width="149" height="1" uuid="75559872-4c42-49c4-bd8f-e72639b7a2b5"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="327" y="124" width="153" height="1" uuid="f9f93ed8-5db3-4026-984e-a0e22a38e159"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="57" y="127" width="149" height="20" uuid="4aab532d-c2c0-42fe-b6a1-c7ff3b480ba7"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cliente_nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="157" y="27" width="410" height="20" uuid="655aac41-fc04-438e-8d61-6efbc8a44abb"/>
+				<textFieldExpression><![CDATA["son: "+$P{monto_txt}+" /Bolivianos"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy h.mm a">
+				<reportElement x="371" y="140" width="179" height="20" uuid="09111f6f-a287-4953-a3f1-6ae6af399607"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

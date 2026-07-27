@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="clientes_ventas" language="groovy" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5b73bead-770d-40d4-bc0b-de74b6cda24d">
+	<property name="ireport.zoom" value="1.6105100000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="CLIENTE" uuid="488fb194-8639-443a-9f27-4751def7d33a">
+		<parameter name="CI" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[SELECT
+     cliente."ci" AS cliente_ci,
+     cliente."nombre" AS cliente_nombre,
+     cliente."telefono" AS cliente_telefono,
+     cliente."direccion" AS cliente_direccion,
+     cliente."visitas" AS cliente_visitas,
+     cliente."fecha_registro" AS cliente_fecha_registro,
+     cliente."observacion" AS cliente_observacion
+FROM
+     "public"."cliente" cliente
+WHERE CI=$P{CI}]]>
+		</queryString>
+		<field name="cliente_ci" class="java.lang.String"/>
+		<field name="cliente_nombre" class="java.lang.String"/>
+		<field name="cliente_telefono" class="java.lang.String"/>
+		<field name="cliente_direccion" class="java.lang.String"/>
+		<field name="cliente_visitas" class="java.lang.Integer"/>
+		<field name="cliente_fecha_registro" class="java.sql.Timestamp"/>
+		<field name="cliente_observacion" class="java.lang.String"/>
+	</subDataset>
+	<queryString>
+		<![CDATA[SELECT
+     cliente."ci" AS cliente_ci,
+     count(cliente.ci) as total_asistencia
+FROM
+     "public"."cliente" cliente INNER JOIN "public"."pedido" pedido ON cliente."ci" = pedido."ci_cliente"
+where pedido.finalizado=true
+group by ci order by total_asistencia desc,ci]]>
+	</queryString>
+	<field name="cliente_ci" class="java.lang.String"/>
+	<field name="total_asistencia" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="84" splitType="Stretch">
+			<staticText>
+				<reportElement style="SubTitle" x="179" y="32" width="196" height="22" uuid="0b5880cc-27b0-4da8-91fc-4c870175151e"/>
+				<textElement>
+					<font fontName="Times New Roman" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Asistencia de Clientes]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="16" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="15" width="555" height="1" uuid="d3d7efb0-92f6-4140-8919-7f19da49b660"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="60" y="0" width="384" height="15" forecolor="#736343" uuid="c494f730-91a7-4918-82d5-4d64e3f7537d"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="444" y="0" width="111" height="15" forecolor="#736343" uuid="a44496ac-66d3-4f72-baf9-f4a8a0b02aad"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Asistencias]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="1" y="1" width="36" height="15" forecolor="#736343" uuid="19814e7b-1978-466f-b9d4-f65a2527025b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[N°]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="26" splitType="Stretch">
+			<frame>
+				<reportElement style="Detail" x="0" y="0" width="555" height="20" uuid="f818ccf2-3540-4ecc-92bc-3b7d7d77beff"/>
+				<box>
+					<pen lineStyle="Dotted"/>
+					<topPen lineStyle="Dotted"/>
+					<leftPen lineStyle="Dotted"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dotted" lineColor="#D7A549"/>
+					<rightPen lineStyle="Dotted"/>
+				</box>
+				<textField>
+					<reportElement x="455" y="0" width="100" height="20" uuid="50cf593f-27c5-45f7-b547-c8eaa9c421ec"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{total_asistencia}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="1" y="0" width="39" height="20" uuid="cf7e4960-009b-450f-a721-215d737a2791"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+				</textField>
+				<componentElement>
+					<reportElement key="table 1" x="60" y="0" width="384" height="20" uuid="c2f2c869-6fa3-478e-9e5d-da121c665d81"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="CLIENTE" uuid="19ce6f18-e279-42c4-afbb-936e9494d3ad">
+							<datasetParameter name="CI">
+								<datasetParameterExpression><![CDATA[$F{cliente_ci}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="504" uuid="d1bd7004-5e41-43ed-897e-8d6bfa9a94e7">
+							<jr:detailCell height="20" rowSpan="1">
+								<textField>
+									<reportElement x="0" y="0" width="504" height="20" uuid="11f6541e-dab4-41fa-8525-7d0d25ba3be9"/>
+									<textElement verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{cliente_ci}+" - "+$F{cliente_nombre}+"      Telf:"+$F{cliente_telefono}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+			</frame>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-21" y="1" width="597" height="24" forecolor="#D0B48E" backcolor="#F2EBDF" uuid="c2bfd1af-4f8a-43d7-96eb-221491a0c0b4"/>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="533" y="0" width="40" height="20" forecolor="#736343" uuid="3d11b49a-61cf-44ba-8f07-10ced3eaefa1"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="Column header" x="453" y="0" width="80" height="20" forecolor="#736343" uuid="7e9c7534-bd53-4bb8-8c33-0e033640e42a"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Pag "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement style="Column header" x="22" y="1" width="197" height="20" forecolor="#736343" uuid="3a6ea2d8-a48a-4f6d-a845-33de953f20fa"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

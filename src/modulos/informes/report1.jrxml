@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report1" language="groovy" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d09bfa3e-ac7c-491a-8bc9-e0383cdc3e45">
+	<property name="ireport.zoom" value="1.6105100000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="fecha" class="java.sql.Timestamp"/>
+	<queryString>
+		<![CDATA[SELECT
+     cliente."ci" AS cliente_ci,
+     cliente."nombre" AS cliente_nombre,
+     cliente."telefono" AS cliente_telefono,
+     cliente."direccion" AS cliente_direccion,
+     cliente."fecha_registro" AS cliente_fecha_registro,
+     cliente."observacion" AS cliente_observacion,
+     participantes."fecha_registro" AS participantes_fecha_registro,
+     participantes."baja" AS participantes_baja,
+     participantes."notificacion" AS participantes_notificacion,
+     curso."costo" AS curso_costo,
+     curso."habilitado" AS curso_habilitado,
+     curso."profesor" AS curso_profesor,
+     curso."nombre" AS curso_nombre
+FROM
+     "public"."cliente" cliente INNER JOIN "public"."participantes" participantes ON cliente."ci" = participantes."ci_cliente"
+     INNER JOIN "public"."curso" curso ON participantes."id_curso" = curso."id"
+
+where participantes.notificacion<=$P{fecha}]]>
+	</queryString>
+	<field name="cliente_ci" class="java.lang.String"/>
+	<field name="cliente_nombre" class="java.lang.String"/>
+	<field name="cliente_telefono" class="java.lang.String"/>
+	<field name="cliente_direccion" class="java.lang.String"/>
+	<field name="cliente_fecha_registro" class="java.sql.Timestamp"/>
+	<field name="cliente_observacion" class="java.lang.String"/>
+	<field name="participantes_fecha_registro" class="java.sql.Timestamp"/>
+	<field name="participantes_baja" class="java.lang.Boolean"/>
+	<field name="participantes_notificacion" class="java.sql.Timestamp"/>
+	<field name="curso_costo" class="java.lang.Float"/>
+	<field name="curso_habilitado" class="java.lang.Boolean"/>
+	<field name="curso_profesor" class="java.lang.String"/>
+	<field name="curso_nombre" class="java.lang.String"/>
+	<group name="curso_nombre">
+		<groupExpression><![CDATA[$F{curso_nombre}]]></groupExpression>
+		<groupHeader>
+			<band height="25">
+				<frame>
+					<reportElement mode="Opaque" x="-21" y="7" width="597" height="16" forecolor="#B89F7D" backcolor="#F2EBDF" uuid="1df648a8-1da7-4d08-a5da-a3a7eab35089"/>
+					<rectangle>
+						<reportElement mode="Opaque" x="21" y="0" width="36" height="14" backcolor="#736343" uuid="ec32bfa8-560b-4e42-a927-7c2bd063f247"/>
+						<graphicElement>
+							<pen lineWidth="0.0"/>
+						</graphicElement>
+					</rectangle>
+					<textField>
+						<reportElement style="SubTitle" x="68" y="0" width="282" height="14" forecolor="#736343" uuid="ab2d2285-913e-4c6c-820e-233a75a1c4c0"/>
+						<textElement>
+							<font size="12" isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA[$F{curso_nombre}]]></textFieldExpression>
+					</textField>
+					<textField isStretchWithOverflow="true">
+						<reportElement style="Detail" x="381" y="0" width="192" height="14" uuid="4d66acd6-400b-4064-a0a7-69722eb7826e"/>
+						<textElement textAlignment="Right"/>
+						<textFieldExpression><![CDATA["Prof: "+$F{curso_profesor}]]></textFieldExpression>
+					</textField>
+				</frame>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="6"/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="106" splitType="Stretch">
+			<staticText>
+				<reportElement style="SubTitle" x="0" y="29" width="555" height="22" uuid="d54ce184-5bad-438e-9365-ea8d7ce9eb12"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Notificación pago de clientes]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="16" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="15" width="555" height="1" uuid="54a6c672-b27c-4a1d-bfcd-8d83b8e8a86f"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="5" y="0" width="78" height="15" forecolor="#736343" uuid="94f6f597-8442-4089-9a78-cb15c472beec"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="10"/>
+				</textElement>
+				<text><![CDATA[CI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="83" y="0" width="93" height="15" forecolor="#736343" uuid="5e130875-9b4b-499f-9fa7-885b5029ed58"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="10"/>
+				</textElement>
+				<text><![CDATA[Nombres]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="176" y="0" width="69" height="15" forecolor="#736343" uuid="9633a4f6-0e71-499e-b70e-1a6b366c4457"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="10"/>
+				</textElement>
+				<text><![CDATA[Teléfono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="245" y="0" width="115" height="15" forecolor="#736343" uuid="7d531def-6978-43b7-9cda-f43267474bf8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="10"/>
+				</textElement>
+				<text><![CDATA[Dirección]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="360" y="0" width="123" height="15" forecolor="#736343" uuid="d56e6e78-691f-4ba9-93c2-2dfb84c83cc4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="10"/>
+				</textElement>
+				<text><![CDATA[cliente_observacion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="483" y="0" width="69" height="15" forecolor="#736343" uuid="256b5d1a-196b-4ee3-81f0-f2df1f2ceb75"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="10"/>
+				</textElement>
+				<text><![CDATA[Fecha pago]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<frame>
+				<reportElement style="Row" mode="Opaque" x="0" y="0" width="555" height="15" uuid="0dd49a04-e6c9-4f21-b707-336d4ae4b5bc"/>
+				<textField isStretchWithOverflow="true">
+					<reportElement style="Detail" x="5" y="0" width="78" height="15" uuid="739dba87-460c-4c55-9df7-2c5d225ea942"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cliente_ci}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement style="Detail" x="83" y="0" width="93" height="15" uuid="faa3cf6d-bbf8-418e-a709-e121368a5a6a"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cliente_nombre}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement style="Detail" x="176" y="0" width="69" height="15" uuid="ec37ecb9-5502-4f43-9df3-c4afb21e91f7"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cliente_telefono}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement style="Detail" x="245" y="0" width="115" height="15" uuid="2319d805-325e-4277-a1dd-94b896fc93e8"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cliente_direccion}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement style="Detail" x="360" y="0" width="123" height="15" uuid="41a7bc78-4466-4a14-8926-799aa1b25783"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cliente_observacion}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="MM/dd/yyyy">
+					<reportElement style="Detail" x="483" y="0" width="69" height="15" uuid="d20b9dd2-a205-4fb1-ab08-2a4601fe3461"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="10"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{participantes_notificacion}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="3" width="555" height="1" uuid="f9576c1e-ce0c-4104-84c7-b35d7770070c"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-21" y="1" width="597" height="24" forecolor="#D0B48E" backcolor="#F2EBDF" uuid="3edfcb54-5fad-4ae7-8baf-935948345461"/>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="533" y="0" width="40" height="20" forecolor="#736343" uuid="df63236f-9ff7-4502-88e0-c9325026f710"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="Column header" x="453" y="0" width="80" height="20" forecolor="#736343" uuid="4a872297-9ef8-4673-b6eb-79e5576de683"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement style="Column header" x="22" y="1" width="197" height="20" forecolor="#736343" uuid="911bad67-844a-4bf0-9d7d-40b4118889bf"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

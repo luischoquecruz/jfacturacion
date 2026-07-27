@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+        *** GENERATED FROM jax-ws.xml - DO NOT EDIT !                             ***
+        *** TO MODIFY wsimport options USE Web Service node -> Edit WS Attributes ***
+        *** TO CHANGE TARGETS GENERATED TO jaxws-build.xml COPY THOSE             ***
+        *** TARGETS TO ../build.xml AND MODIFY THAT FILE INSTEAD                  ***
+
+        --><project xmlns:xalan="http://xml.apache.org/xslt" xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" xmlns:jaxws="http://www.netbeans.org/ns/jax-ws/1">
+    <!--
+                ===================
+                JAX-WS WSIMPORT SECTION
+                ===================
+            -->
+    <target name="wsimport-init" depends="init">
+        <mkdir dir="${build.generated.sources.dir}/jax-ws"/>
+        <taskdef name="wsimport" classname="com.sun.tools.ws.ant.WsImport">
+            <classpath path="${libs.jaxws21.classpath}"/>
+        </taskdef>
+    </target>
+    <target name="wsimport-client-FacturacionCodigos" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/FacturacionCodigos"/>
+        <property name="wsdl-FacturacionCodigos" location="xml-resources/web-service-references/FacturacionCodigos/wsdl/pilotosiatservicios.impuestos.gob.bo/v2/FacturacionCodigos.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/FacturacionCodigos" destdir="${build.generated.dir}/jax-wsCache/FacturacionCodigos" wsdl="${wsdl-FacturacionCodigos}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="https://pilotosiatservicios.impuestos.gob.bo/v2/FacturacionCodigos?wsdl" xnocompile="true" xendorsed="true" package="impuestos.soap.codigos">
+            <depends file="${wsdl-FacturacionCodigos}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/FacturacionCodigos"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/FacturacionCodigos">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-FacturacionCodigos" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/FacturacionCodigos"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/impuestos/soap/codigos"/>
+    </target>
+    <target name="wsimport-client-FacturacionSincronizacion" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/FacturacionSincronizacion"/>
+        <property name="wsdl-FacturacionSincronizacion" location="xml-resources/web-service-references/FacturacionSincronizacion/wsdl/pilotosiatservicios.impuestos.gob.bo/v2/FacturacionSincronizacion.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/FacturacionSincronizacion" destdir="${build.generated.dir}/jax-wsCache/FacturacionSincronizacion" wsdl="${wsdl-FacturacionSincronizacion}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="https://pilotosiatservicios.impuestos.gob.bo/v2/FacturacionSincronizacion?wsdl" xnocompile="true" xendorsed="true" package="impuestos.soap.sincronizacion">
+            <depends file="${wsdl-FacturacionSincronizacion}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/FacturacionSincronizacion"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/FacturacionSincronizacion">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-FacturacionSincronizacion" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/FacturacionSincronizacion"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/impuestos/soap/sincronizacion"/>
+    </target>
+    <target name="wsimport-client-ServicioFacturacionCompraVenta" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/ServicioFacturacionCompraVenta"/>
+        <property name="wsdl-ServicioFacturacionCompraVenta" location="xml-resources/web-service-references/ServicioFacturacionCompraVenta/wsdl/pilotosiatservicios.impuestos.gob.bo/v2/ServicioFacturacionCompraVenta.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/ServicioFacturacionCompraVenta" destdir="${build.generated.dir}/jax-wsCache/ServicioFacturacionCompraVenta" wsdl="${wsdl-ServicioFacturacionCompraVenta}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="https://pilotosiatservicios.impuestos.gob.bo/v2/ServicioFacturacionCompraVenta?wsdl" xnocompile="true" xendorsed="true" package="impuestos.soap.compraventa">
+            <depends file="${wsdl-ServicioFacturacionCompraVenta}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/ServicioFacturacionCompraVenta"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/ServicioFacturacionCompraVenta">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-ServicioFacturacionCompraVenta" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/ServicioFacturacionCompraVenta"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/impuestos/soap/compraventa"/>
+    </target>
+    <target name="wsimport-client-FacturacionOperaciones" depends="wsimport-init">
+        <mkdir dir="${build.generated.dir}/jax-wsCache/FacturacionOperaciones"/>
+        <property name="wsdl-FacturacionOperaciones" location="xml-resources/web-service-references/FacturacionOperaciones/wsdl/pilotosiatservicios.impuestos.gob.bo/v2/FacturacionOperaciones.wsdl"/>
+        <wsimport sourcedestdir="${build.generated.dir}/jax-wsCache/FacturacionOperaciones" destdir="${build.generated.dir}/jax-wsCache/FacturacionOperaciones" wsdl="${wsdl-FacturacionOperaciones}" catalog="catalog.xml" extension="true" verbose="true" fork="false" wsdlLocation="https://pilotosiatservicios.impuestos.gob.bo/v2/FacturacionOperaciones?wsdl" xnocompile="true" xendorsed="true" package="impuestos.soap.operaciones">
+            <depends file="${wsdl-FacturacionOperaciones}"/>
+            <produces dir="${build.generated.dir}/jax-wsCache/FacturacionOperaciones"/>
+        </wsimport>
+        <copy todir="${build.generated.sources.dir}/jax-ws">
+            <fileset dir="${build.generated.dir}/jax-wsCache/FacturacionOperaciones">
+                <include name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+    <target name="wsimport-client-clean-FacturacionOperaciones" depends="-init-project">
+        <delete dir="${build.generated.dir}/jax-wsCache/FacturacionOperaciones"/>
+        <delete dir="${build.generated.sources.dir}/jax-ws/impuestos/soap/operaciones"/>
+    </target>
+    <target name="wsimport-client-generate" depends="wsimport-client-FacturacionCodigos, wsimport-client-FacturacionSincronizacion, wsimport-client-ServicioFacturacionCompraVenta, wsimport-client-FacturacionOperaciones"/>
+</project>

@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Pedidos_no_finalizados" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2cd5d7-3e79-437a-8ea0-8b9868fa336b">
+	<property name="ireport.zoom" value="1.6105100000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="fila" hAlign="Center" vAlign="Middle" fontName="Arial Narrow" fontSize="9"/>
+	<subDataset name="CASILLEROS" uuid="46e8f53a-e424-4b2b-ae87-7b665db0cb87">
+		<parameter name="pedido" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[SELECT
+     pedido_casillero."id_pedido" AS pedido_casillero_id_pedido,
+     pedido_casillero."id_casillero" AS pedido_casillero_id_casillero
+FROM
+     "public"."pedido_casillero" pedido_casillero
+where id_casillero=$P{pedido} order by id_casillero]]>
+		</queryString>
+		<field name="pedido_casillero_id_pedido" class="java.lang.Integer"/>
+		<field name="pedido_casillero_id_casillero" class="java.lang.Integer"/>
+	</subDataset>
+	<subDataset name="CUARTOS" uuid="4143e813-f9c6-4f60-9f65-766471c3b4b7">
+		<parameter name="pedido" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[SELECT
+     pedido_cuarto."id_pedido" AS pedido_cuarto_id_pedido,
+     pedido_cuarto."id_cuarto" AS pedido_cuarto_id_cuarto,
+     pedido_cuarto."hora_inicio" AS pedido_cuarto_hora_inicio,
+     pedido_cuarto."hora_final" AS pedido_cuarto_hora_final,
+     pedido_cuarto."costo" AS pedido_cuarto_costo,
+     pedido_cuarto."observaciones" AS pedido_cuarto_observaciones,
+     pedido_cuarto."horas" AS pedido_cuarto_horas,
+     pedido_cuarto."subtotal" AS pedido_cuarto_subtotal,
+     pedido_cuarto."fecha" AS pedido_cuarto_fecha
+FROM
+     "public"."pedido_cuarto" pedido_cuarto
+WHERE id_pedido=$P{pedido} ORDER BY id_cuarto]]>
+		</queryString>
+		<field name="pedido_cuarto_id_pedido" class="java.lang.Integer"/>
+		<field name="pedido_cuarto_id_cuarto" class="java.lang.Integer"/>
+		<field name="pedido_cuarto_hora_inicio" class="java.sql.Timestamp"/>
+		<field name="pedido_cuarto_hora_final" class="java.sql.Timestamp"/>
+		<field name="pedido_cuarto_costo" class="java.lang.Float"/>
+		<field name="pedido_cuarto_observaciones" class="java.lang.String"/>
+		<field name="pedido_cuarto_horas" class="java.lang.Float"/>
+		<field name="pedido_cuarto_subtotal" class="java.lang.Float"/>
+		<field name="pedido_cuarto_fecha" class="java.sql.Time"/>
+	</subDataset>
+	<subDataset name="INGRESO" uuid="0fbc67f3-2b09-4c62-9c4a-0b2351ae535e">
+		<parameter name="pedido" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[SELECT
+     pedido_producto."id_pedido" AS pedido_producto_id_pedido,
+     pedido_producto."cantidad" AS pedido_producto_cantidad,
+     pedido_producto."precio" AS pedido_producto_precio,
+     pedido_producto."subtotal" AS pedido_producto_subtotal,
+     pedido_producto."observacion" AS pedido_producto_observacion,
+     pedido_producto."fecha" AS pedido_producto_fecha,
+     producto."nombre" AS producto_nombre,
+     producto."descripcion" AS producto_descripcion,
+     producto."categoria" AS producto_categoria
+FROM
+     "public"."producto" producto INNER JOIN "public"."pedido_producto" pedido_producto ON producto."id" = pedido_producto."id_producto"
+WHERE
+     id_pedido = $P{pedido}
+     and producto.categoria = 'ingreso']]>
+		</queryString>
+		<field name="pedido_producto_id_pedido" class="java.lang.Integer"/>
+		<field name="pedido_producto_cantidad" class="java.lang.Integer"/>
+		<field name="pedido_producto_precio" class="java.lang.Float"/>
+		<field name="pedido_producto_subtotal" class="java.lang.Float"/>
+		<field name="pedido_producto_observacion" class="java.lang.String"/>
+		<field name="pedido_producto_fecha" class="java.sql.Time"/>
+		<field name="producto_nombre" class="java.lang.String"/>
+		<field name="producto_descripcion" class="java.lang.String"/>
+		<field name="producto_categoria" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="PRODUCTOS" uuid="b7ff569d-70dd-488d-8d2a-dde66eb0ebf3">
+		<parameter name="pedido" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[SELECT
+     pedido_producto."id_pedido" AS pedido_producto_id_pedido,
+     pedido_producto."cantidad" AS pedido_producto_cantidad,
+     pedido_producto."precio" AS pedido_producto_precio,
+     pedido_producto."subtotal" AS pedido_producto_subtotal,
+     pedido_producto."observacion" AS pedido_producto_observacion,
+     pedido_producto."fecha" AS pedido_producto_fecha,
+     producto."nombre" AS producto_nombre,
+     producto."descripcion" AS producto_descripcion,
+     producto."categoria" AS producto_categoria
+FROM
+     "public"."producto" producto INNER JOIN "public"."pedido_producto" pedido_producto ON producto."id" = pedido_producto."id_producto"
+WHERE
+     id_pedido = $P{pedido}
+     and producto.categoria <> 'ingreso']]>
+		</queryString>
+		<field name="pedido_producto_id_pedido" class="java.lang.Integer"/>
+		<field name="pedido_producto_cantidad" class="java.lang.Integer"/>
+		<field name="pedido_producto_precio" class="java.lang.Float"/>
+		<field name="pedido_producto_subtotal" class="java.lang.Float"/>
+		<field name="pedido_producto_observacion" class="java.lang.String"/>
+		<field name="pedido_producto_fecha" class="java.sql.Time"/>
+		<field name="producto_nombre" class="java.lang.String"/>
+		<field name="producto_descripcion" class="java.lang.String"/>
+		<field name="producto_categoria" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="ALIMENTOS" uuid="91326237-352f-4e68-9ad7-7db1a1ff7fd6">
+		<parameter name="pedido" class="java.lang.Integer">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[SELECT
+     alimento_cocina."nombre" AS alimento_cocina_nombre,
+     alimento_cocina."descripcion" AS alimento_cocina_descripcion,
+     alimento_cocina."categoria" AS alimento_cocina_categoria,
+     pedido_alimento."cantidad" AS pedido_alimento_cantidad,
+     pedido_alimento."precio" AS pedido_alimento_precio,
+     pedido_alimento."subtotal" AS pedido_alimento_subtotal,
+     pedido_alimento."fecha" AS pedido_alimento_fecha
+FROM
+     "public"."alimento_cocina" alimento_cocina INNER JOIN "public"."pedido_alimento" pedido_alimento ON alimento_cocina."id" = pedido_alimento."id_alimento"
+WHERE id_pedido=$P{pedido} order by fecha]]>
+		</queryString>
+		<field name="alimento_cocina_nombre" class="java.lang.String"/>
+		<field name="alimento_cocina_descripcion" class="java.lang.String"/>
+		<field name="alimento_cocina_categoria" class="java.lang.String"/>
+		<field name="pedido_alimento_cantidad" class="java.lang.Integer"/>
+		<field name="pedido_alimento_precio" class="java.lang.Float"/>
+		<field name="pedido_alimento_subtotal" class="java.lang.Float"/>
+		<field name="pedido_alimento_fecha" class="java.sql.Time"/>
+	</subDataset>
+	<parameter name="inicio" class="java.sql.Timestamp"/>
+	<parameter name="fin" class="java.sql.Timestamp"/>
+	<parameter name="fecha_txt" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+     pedido."id" AS pedido_id,
+     pedido."fecha" AS pedido_fecha,
+     pedido."total" AS pedido_total,
+     pedido."tiquete" AS pedido_tiquete,
+     cliente."nombre" AS cliente_nombre,
+     cliente."ci" AS cliente_ci,
+     usuario."id" AS usuario_id
+FROM
+     "public"."cliente" cliente INNER JOIN "public"."pedido" pedido ON cliente."ci" = pedido."ci_cliente"
+     INNER JOIN "public"."usuario" usuario ON pedido."id_usuario" = usuario."id"
+WHERE
+     pedido.finalizado=false and anulado=false AND (pedido.fecha between $P{inicio} and $P{fin})]]>
+	</queryString>
+	<field name="pedido_id" class="java.lang.Integer"/>
+	<field name="pedido_fecha" class="java.sql.Timestamp"/>
+	<field name="pedido_total" class="java.lang.Float"/>
+	<field name="pedido_tiquete" class="java.lang.Integer"/>
+	<field name="cliente_nombre" class="java.lang.String"/>
+	<field name="cliente_ci" class="java.lang.String"/>
+	<field name="usuario_id" class="java.lang.String"/>
+	<title>
+		<band height="58" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="572" height="27" forecolor="#B77950" uuid="e471968f-48e0-4ca0-8c37-26ea01d58f66"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="false"/>
+				</textElement>
+				<text><![CDATA[PEDIDOS SIN FINALIZAR]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="288" y="27" width="275" height="31" uuid="3e976d29-f79e-4864-9f25-bca1f9fbe044"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fecha_txt}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="25" splitType="Stretch">
+			<rectangle>
+				<reportElement x="-20" y="0" width="612" height="25" forecolor="#FFFFFF" backcolor="#B77950" uuid="738a7b39-2091-4803-a983-aa7983fb4042"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="1" width="55" height="20" forecolor="#FFFFFF" uuid="9683ed14-423e-4c7c-ae89-8ec37f0307fc"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="55" y="1" width="69" height="20" forecolor="#FFFFFF" uuid="0b303698-5b1b-4ad9-843d-5335e5f81cdb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="124" y="1" width="54" height="20" forecolor="#FFFFFF" uuid="3cb7533a-efe7-408a-8acc-d2aec0525e46"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[PED]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="178" y="1" width="46" height="20" forecolor="#FFFFFF" uuid="4b8a6e66-0e22-4714-bce0-35ea3f6aec01"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="224" y="1" width="201" height="20" forecolor="#FFFFFF" uuid="0526d4f3-f906-44b7-bbff-859701257efb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOMBRE CLIENTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="425" y="1" width="100" height="20" forecolor="#FFFFFF" uuid="3e77c3d7-8044-4644-aa44-4dfa5a175da3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESPONSABLE]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="28" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="0" y="0" width="572" height="12" backcolor="#CCCCCC" uuid="2b63e02b-b166-45a1-9590-6939c293706d"/>
+				<textField>
+					<reportElement style="fila" x="0" y="0" width="55" height="12" uuid="ed061a4e-7f06-43ed-b21f-02835bf6b0dd"/>
+					<textFieldExpression><![CDATA[$F{pedido_id}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="fila" x="55" y="0" width="69" height="12" uuid="a1ff1d30-0b61-4a75-9f1e-d674e7938eff"/>
+					<textFieldExpression><![CDATA[$F{pedido_fecha}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="fila" x="124" y="0" width="54" height="12" uuid="969a30dc-4e6d-4d0c-99fa-d905625d565b"/>
+					<textFieldExpression><![CDATA[$F{pedido_tiquete}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="fila" x="178" y="0" width="46" height="12" uuid="d8305f3b-2aab-40f0-8c99-4b982db32a47"/>
+					<textFieldExpression><![CDATA[$F{pedido_total}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="fila" x="224" y="0" width="201" height="12" uuid="ce05ef8b-3795-4091-ade5-85a86373f29d"/>
+					<textFieldExpression><![CDATA[$F{cliente_nombre}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="fila" x="425" y="0" width="100" height="12" uuid="454dd42b-135d-461e-9ab9-977fc726677a"/>
+					<textFieldExpression><![CDATA[$F{usuario_id}]]></textFieldExpression>
+				</textField>
+			</frame>
+			<frame>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="12" width="572" height="16" uuid="9bac24aa-1912-4612-97b4-513332448057"/>
+				<componentElement>
+					<reportElement key="table" style="fila" stretchType="RelativeToBandHeight" x="56" y="0" width="159" height="16" uuid="31cb7e35-9135-4d07-b330-db7ca591870a"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="CUARTOS" uuid="ce7285d4-63a5-4e63-96c0-f4c0e7a159f7">
+							<datasetParameter name="pedido">
+								<datasetParameterExpression><![CDATA[$F{pedido_id}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="34" uuid="2651af8a-415d-4b8b-93db-bffab40242ce">
+							<jr:columnHeader height="15" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="34" height="15" uuid="2d18a287-5070-41cf-9e8f-bf5152dc3034"/>
+									<box>
+										<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[CUARTO]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="12" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" x="0" y="0" width="34" height="12" uuid="01ed7b12-4a64-4c33-b9a6-298d859ad152"/>
+									<box>
+										<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textFieldExpression><![CDATA[$F{pedido_cuarto_id_cuarto}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="30" uuid="6b586266-5200-40bc-9fea-9a04c256b352">
+							<jr:columnHeader height="15" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="30" height="15" uuid="49d08d90-bf0e-4e46-9e64-471194170c52"/>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[HORAS]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="12" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" x="0" y="0" width="30" height="12" uuid="b1663c84-6e5c-433d-94c9-0093e2b8cd84"/>
+									<textFieldExpression><![CDATA[$F{pedido_cuarto_horas}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="30" uuid="f4ffe0d6-2048-47e1-bbe3-70936e55dd84">
+							<jr:columnHeader height="15" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="30" height="15" uuid="71608f52-443e-4ef1-8fee-9d0cd72f24a7"/>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[TOTAL]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="12" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" x="0" y="0" width="30" height="12" uuid="2d16f04f-23e8-4d24-ad65-b48834cca547"/>
+									<textFieldExpression><![CDATA[$F{pedido_cuarto_subtotal}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement key="table" style="fila" stretchType="RelativeToBandHeight" x="221" y="0" width="125" height="16" uuid="24b6c62b-4252-4f02-9e5a-2fd4bea4a669"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="PRODUCTOS" uuid="c3d8f453-b9fe-41be-9f19-a8e474414233">
+							<datasetParameter name="pedido">
+								<datasetParameterExpression><![CDATA[$F{pedido_id}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="90" uuid="9943ff1a-0fe4-49fe-bc9a-f074445dd14b">
+							<jr:columnHeader height="16" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="90" height="16" uuid="11c6d88a-a4b0-4be9-913a-3a0e3cf92226"/>
+									<box>
+										<leftPen lineWidth="0.5"/>
+									</box>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[PRODUCTO]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="13" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" stretchType="RelativeToBandHeight" x="0" y="0" width="90" height="12" uuid="d56b9a60-06ce-4186-a249-d0696aa7b700"/>
+									<box>
+										<leftPen lineWidth="0.5"/>
+									</box>
+									<textFieldExpression><![CDATA[$F{producto_nombre}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="40" uuid="47c7d3a0-3f30-486b-a1f6-49cba24bdd3c">
+							<jr:columnHeader height="16" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="40" height="16" uuid="83e6378c-8747-4710-9b4a-309693cd749a"/>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[CANTIDAD]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="13" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" stretchType="RelativeToBandHeight" x="0" y="0" width="40" height="12" uuid="408dbe7d-b0b0-4263-84e8-c013775dbb72"/>
+									<textFieldExpression><![CDATA[$F{pedido_producto_cantidad}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="30" uuid="eef5a8cb-b32c-4f45-9c82-cc0cc5d332dd">
+							<jr:columnHeader height="16" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="30" height="16" uuid="c080e292-9294-443a-bbde-bb2fd6010885"/>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[TOTAL]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="13" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" stretchType="RelativeToBandHeight" x="0" y="0" width="30" height="12" uuid="520d1da0-330b-4c38-9b2d-fc7c835b751d"/>
+									<textFieldExpression><![CDATA[$F{pedido_producto_subtotal}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<componentElement>
+					<reportElement key="table" style="fila" stretchType="RelativeToBandHeight" x="398" y="0" width="125" height="16" uuid="8df8cd86-4520-4d53-8355-63d3a7305df8"/>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="ALIMENTOS" uuid="1499301a-669e-4fa2-83a5-8604676843e6">
+							<datasetParameter name="pedido">
+								<datasetParameterExpression><![CDATA[$F{pedido_id}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="105" uuid="58750097-d02c-4ab0-abd2-46355d7780d8">
+							<jr:columnHeader height="16" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="105" height="16" uuid="5b5036b6-e94f-4eeb-bc50-dac792d1e41c"/>
+									<box>
+										<leftPen lineWidth="0.5"/>
+									</box>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[PREPARACIÓN]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="13" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" stretchType="RelativeToBandHeight" x="0" y="0" width="105" height="12" uuid="c5d810c9-2ba3-4aa3-b54c-76bd0a4fc33b"/>
+									<box>
+										<leftPen lineWidth="0.5"/>
+									</box>
+									<textFieldExpression><![CDATA[$F{alimento_cocina_nombre}+" - "+$F{alimento_cocina_categoria}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="41" uuid="22bd9830-9086-4481-9ec2-088b48674346">
+							<jr:columnHeader height="16" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="41" height="16" uuid="5a70e22a-437d-4162-a269-0fb5451deaf9"/>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[CANTIDAD]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="13" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" stretchType="RelativeToBandHeight" x="0" y="0" width="41" height="12" uuid="963decc9-0079-4e1a-998b-bc2328a48dc8"/>
+									<textFieldExpression><![CDATA[$F{pedido_alimento_cantidad}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="28" uuid="db98484f-2a08-4e64-86a8-de024203366e">
+							<jr:columnHeader height="16" rowSpan="1">
+								<staticText>
+									<reportElement style="fila" x="0" y="0" width="27" height="16" uuid="6d3b0f07-ee23-4165-9d17-988191f0002e"/>
+									<textElement>
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[TOTAL]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="13" rowSpan="1">
+								<textField isStretchWithOverflow="true">
+									<reportElement style="fila" stretchType="RelativeToBandHeight" x="0" y="0" width="27" height="12" uuid="0c282946-a7f1-4533-99fa-ed17ac96fe77"/>
+									<textFieldExpression><![CDATA[$F{pedido_alimento_subtotal}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+			</frame>
+			<rectangle radius="10">
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="0" y="0" width="572" height="28" uuid="8980c208-8bee-4ca3-9819-1976827f53c1"/>
+			</rectangle>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="-11" y="11" width="597" height="24" forecolor="#D0B48E" backcolor="#F2EBDF" uuid="607cb323-cf13-474c-bf96-170a4d7457bb"/>
+				<textField evaluationTime="Report">
+					<reportElement x="533" y="0" width="40" height="20" forecolor="#736343" uuid="5b0b3fbd-ccc0-466b-8e14-d9d61a60fb87"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="453" y="0" width="80" height="20" forecolor="#736343" uuid="623f5b1b-f594-4c6c-a4cf-ec691b5b9074"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Pag "+$V{PAGE_NUMBER}+" de"]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement x="22" y="1" width="197" height="20" forecolor="#736343" uuid="60eb9b24-d217-43c2-8ea8-1aa97dcdcd2a"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+</jasperReport>

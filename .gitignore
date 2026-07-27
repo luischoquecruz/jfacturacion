@@ -1,0 +1,48 @@
+# Build output
+build/
+dist/
+
+# NetBeans private config
+nbproject/private/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Log files
+log/
+
+# Compiled class files
+*.class
+
+# JAR files (keep lib/ for dependencies)
+*.jar
+!lib/*.jar
+
+# Keystore (contains private keys)
+*.jks
+
+# Binary archives
+*.rar
+*.zip
+*.dat.gz
+*.dat
+
+# Database backup folders
+Version 2023/
+dbsauna_29_08_2022/
+src_bueno/
+src0/
+src sauna.zip
+
+# Documents (PDFs, PPTX, TXTs)
+*.pdf
+*.pptx
+*.pptx
+
+# Thumbnails
+Thumbs.db

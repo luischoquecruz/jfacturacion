@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Utilidades_alimentos" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="33e10455-d837-457d-bf30-31bbcb8ef1ff">
+	<property name="ireport.zoom" value="2.357947691000007"/>
+	<property name="ireport.x" value="814"/>
+	<property name="ireport.y" value="136"/>
+	<style name="Title" fontName="Times New Roman" fontSize="50" isBold="true" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#736343" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<style name="Row" mode="Transparent">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style backcolor="#E6DAC3"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="fecha_ini" class="java.sql.Timestamp"/>
+	<parameter name="fecha_fin" class="java.sql.Timestamp"/>
+	<parameter name="fecha_txt" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select descripcion,count(cantidad) as cantidad,sum(subtotal) as total,
+(
+SELECT
+     sum(inversion."monto") AS inversion_monto
+FROM
+     "public"."inversion" inversion
+where (fecha>=$P{fecha_ini} and fecha_cierre<=$P{fecha_fin}) or
+(fecha>=$P{fecha_ini} and fecha_cierre is null)
+
+)as total_inversion
+
+
+ from venta where tipo='Alimento Cocina'
+and (venta.fecha>=$P{fecha_ini} and venta.fecha<= $P{fecha_fin})
+ group by descripcion order by cantidad desc]]>
+	</queryString>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.Long"/>
+	<field name="total" class="java.lang.Float"/>
+	<field name="total_inversion" class="java.lang.Float"/>
+	<variable name="total_1" class="java.lang.Float" calculation="Sum">
+		<variableExpression><![CDATA[$F{total}]]></variableExpression>
+	</variable>
+	<variable name="total_inversion" class="java.lang.Float" calculation="Sum"/>
+	<background>
+		<band height="555">
+			<bar3DChart>
+				<chart isShowLegend="false" evaluationTime="Report">
+					<reportElement stretchType="RelativeToTallestObject" x="0" y="43" width="721" height="512" uuid="9f66ab40-192a-4367-b5f5-85e3aa481885"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend position="Left"/>
+				</chart>
+				<categoryDataset>
+					<categorySeries>
+						<seriesExpression><![CDATA[$F{descripcion}]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{descripcion}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{cantidad}]]></valueExpression>
+						<labelExpression><![CDATA[$F{cantidad}+""]]></labelExpression>
+					</categorySeries>
+				</categoryDataset>
+				<bar3DPlot isShowLabels="true" xOffset="16.0" yOffset="10.0">
+					<plot labelRotation="-45.0"/>
+					<itemLabel>
+						<font fontName="Arial Narrow" isPdfEmbedded="true"/>
+					</itemLabel>
+					<categoryAxisLabelExpression><![CDATA[]]></categoryAxisLabelExpression>
+					<categoryAxisFormat labelRotation="-45.0">
+						<axisFormat verticalTickLabels="true"/>
+					</categoryAxisFormat>
+					<valueAxisLabelExpression><![CDATA["VENTAS (Unidades vendidas)"]]></valueAxisLabelExpression>
+					<valueAxisFormat>
+						<axisFormat labelColor="#993300" tickLabelColor="#666666" verticalTickLabels="true"/>
+					</valueAxisFormat>
+				</bar3DPlot>
+			</bar3DChart>
+		</band>
+	</background>
+	<title>
+		<band height="81" splitType="Stretch">
+			<rectangle radius="10">
+				<reportElement x="0" y="49" width="802" height="32" uuid="5980dd25-d073-40e2-827e-046fc9706580"/>
+			</rectangle>
+			<staticText>
+				<reportElement style="SubTitle" x="244" y="13" width="264" height="22" uuid="6f637a7d-89ea-48cb-848f-f03a919b4126"/>
+				<textElement>
+					<font fontName="Times New Roman" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Gráfico de ventas de productos alimenticios]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="56" width="374" height="20" uuid="2fc904be-f41e-4f4f-a942-861c6a1923fe"/>
+				<textFieldExpression><![CDATA[$P{fecha_txt}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="592" y="47" width="98" height="20" forecolor="#736343" uuid="53e13497-7971-4d41-b885-9518cac08c8c"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[TOTAL VENTAS:]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="696" y="46" width="100" height="20" uuid="42e11f58-4bf3-4d17-a57f-e285e0294067"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{total_1}+" Bs.-"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="696" y="59" width="100" height="20" uuid="b08cf693-4126-46a3-9d65-706b584e0066"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($V{total_1}-$F{total_inversion})+" Bs.-"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="592" y="59" width="98" height="18" forecolor="#736343" uuid="de9fc7be-a740-4294-bab5-e39d6ac1072d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Utilidad:]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="488" y="49" width="100" height="20" uuid="be558526-10ca-410d-8dd6-bc9ae0badc24"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="false" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_inversion}+" Bs.-"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="384" y="49" width="98" height="20" forecolor="#736343" uuid="cdc8e728-571a-4589-8103-4408836150b5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Total invertido:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="29" width="802" height="1" uuid="ad208e48-e48f-48fc-9143-5704f08620b2"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="557" y="0" width="142" height="29" forecolor="#736343" uuid="b5a6eaf2-002e-499d-b497-9a032558cb31"/>
+				<box rightPadding="5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[PRODUCTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="699" y="1" width="63" height="29" forecolor="#736343" uuid="544551a3-3b85-4648-ae6c-3298d3e4479a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[CANTIDAD VENDIDA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="762" y="0" width="40" height="29" forecolor="#736343" uuid="d29baf92-5145-4a29-87d8-585e0727aefa"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[VENTAS
+Bs.-]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="14" splitType="Stretch">
+			<frame>
+				<reportElement mode="Transparent" x="520" y="0" width="282" height="13" uuid="af74e8a4-f71f-4b82-b53b-a9b10b076be7"/>
+				<box>
+					<bottomPen lineWidth="0.25" lineStyle="Dotted" lineColor="#FF9900"/>
+				</box>
+				<textField>
+					<reportElement x="37" y="0" width="142" height="13" uuid="fdbfda12-3d3a-4b5a-8c21-efc21461d7b6"/>
+					<box rightPadding="5"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="179" y="0" width="63" height="13" uuid="e8a85a93-c6c9-4ac7-9dea-39b859c6d73b"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="242" y="0" width="40" height="13" uuid="111e8e81-077e-436b-b2be-c3820d01357a"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="6" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="0" y="3" width="802" height="1" uuid="16750c19-b7bf-40e2-b113-48033416264a"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="24" splitType="Stretch">
+			<frame>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="24" forecolor="#D0B48E" backcolor="#F2EBDF" uuid="d77c27f4-1709-4fec-9602-f02e60a981c0"/>
+				<textField evaluationTime="Report">
+					<reportElement style="Column header" x="749" y="0" width="40" height="20" forecolor="#736343" uuid="7e63e501-eb24-48c0-b7ee-a89cd8ca007b"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="Column header" x="669" y="0" width="80" height="20" forecolor="#736343" uuid="1e253e2a-065a-41a5-a949-05f419b9c8ae"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+				</textField>
+				<textField pattern="EEEEE dd MMMMM yyyy">
+					<reportElement style="Column header" x="22" y="1" width="197" height="20" forecolor="#736343" uuid="54f9a4d0-1619-46b7-8bed-0d1495544a7b"/>
+					<textElement verticalAlignment="Middle">
+						<font size="10" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageFooter>
+	<summary>
+		<band/>
+	</summary>
+</jasperReport>

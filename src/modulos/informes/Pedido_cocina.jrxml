@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Pedido" pageWidth="213" pageHeight="283" columnWidth="173" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="84744773-8a6e-4c3e-991b-28f5beb32015">
+	<property name="ireport.zoom" value="4.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_pedido" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="lista" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+     alimento_cocina."nombre" AS alimento_cocina_nombre,
+     cliente."nombre" AS cliente_nombre,
+     usuario."nombre" AS usuario_nombre,
+     pedido_alimento."cantidad" AS pedido_alimento_cantidad,
+     pedido_alimento."fecha" AS pedido_alimento_fecha,
+     pedido."fecha" AS pedido_fecha,
+     pedido."tiquete" AS pedido_tiquete,
+     usuario."id" AS usuario_id,
+     pedido_alimento."estado" AS pedido_alimento_estado,
+     pedido_alimento."observacion" AS pedido_alimento_observacion
+FROM
+     "public"."cliente" cliente INNER JOIN "public"."pedido" pedido ON cliente."ci" = pedido."ci_cliente"
+     INNER JOIN "public"."usuario" usuario ON pedido."id_usuario" = usuario."id"
+     INNER JOIN "public"."pedido_alimento" pedido_alimento ON pedido."id" = pedido_alimento."id_pedido"
+     INNER JOIN "public"."alimento_cocina" alimento_cocina ON pedido_alimento."id_alimento" = alimento_cocina."id"
+WHERE
+     pedido.id = $P{id_pedido} and pedido.finalizado=false and pedido.anulado=false AND  position(alimento_cocina.id||'' in $P{lista})<>0
+ORDER BY pedido_alimento.fecha asc]]>
+	</queryString>
+	<field name="alimento_cocina_nombre" class="java.lang.String"/>
+	<field name="cliente_nombre" class="java.lang.String"/>
+	<field name="usuario_nombre" class="java.lang.String"/>
+	<field name="pedido_alimento_cantidad" class="java.lang.Integer"/>
+	<field name="pedido_alimento_fecha" class="java.sql.Time"/>
+	<field name="pedido_fecha" class="java.sql.Timestamp"/>
+	<field name="pedido_tiquete" class="java.lang.Integer"/>
+	<field name="usuario_id" class="java.lang.String"/>
+	<field name="pedido_alimento_estado" class="java.lang.String"/>
+	<field name="pedido_alimento_observacion" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="60" splitType="Stretch">
+			<rectangle radius="8">
+				<reportElement mode="Transparent" x="0" y="7" width="68" height="28" uuid="27397089-d03d-472d-b80f-97fc0bcfddbf"/>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="7" width="68" height="28" uuid="58a4f0d4-fde4-4a82-a539-18bc3a5a60e1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="24" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pedido_tiquete}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy HH:mm">
+				<reportElement x="70" y="20" width="103" height="13" uuid="63234034-36e7-4ff2-8917-4397dcf13d78"/>
+				<textElement>
+					<font fontName="Arial Narrow" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="33" width="26" height="27" uuid="9ad88db7-f0b6-458b-a6a3-65fb376bbb97"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Sr(a):]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="26" y="33" width="147" height="27" uuid="3c3ce721-8940-40bd-a5b4-f57d0efa6116"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial Narrow"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cliente_nombre}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="68" y="5" width="126" height="15" forecolor="#FFFFFF" backcolor="#000000" uuid="04c65aaf-826a-4456-aedb-5f9f4993988c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="8"/>
+				</textElement>
+				<text><![CDATA[PREPARACION COCINA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="15">
+			<frame>
+				<reportElement mode="Opaque" x="-20" y="0" width="214" height="15" backcolor="#333333" uuid="73cb83c6-d027-40a9-a1af-e659f8f5026e"/>
+				<staticText>
+					<reportElement x="109" y="0" width="28" height="15" forecolor="#FFFFFF" uuid="ee7e84bf-2685-4a28-b056-ba13d9115d0a"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<text><![CDATA[Hrs]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="32" y="0" width="77" height="15" forecolor="#FFFFFF" uuid="5174a942-8811-454d-98cd-527d50dd5bf5"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<text><![CDATA[DESCRIPCION]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="137" y="0" width="56" height="15" forecolor="#FFFFFF" uuid="97826c59-cfd6-4e0b-8072-154976507372"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<text><![CDATA[DETALLE]]></text>
+				</staticText>
+				<staticText>
+					<reportElement stretchType="RelativeToTallestObject" x="20" y="0" width="12" height="15" forecolor="#FFFFFF" uuid="8e17d20c-f068-4b4c-a843-659fff4de037"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="5"/>
+					</textElement>
+					<text><![CDATA[CANT]]></text>
+				</staticText>
+			</frame>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<frame>
+				<reportElement x="0" y="0" width="173" height="11" uuid="6519deb2-7035-4e7d-97b1-815b5db32afd"/>
+				<box>
+					<pen lineStyle="Dotted"/>
+					<topPen lineStyle="Dotted"/>
+					<leftPen lineStyle="Dotted"/>
+					<bottomPen lineWidth="0.5" lineStyle="Dotted"/>
+					<rightPen lineStyle="Dotted"/>
+				</box>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="12" height="11" uuid="57563efd-fa81-4e3a-af81-c3357528b5e2"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pedido_alimento_cantidad}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="12" y="0" width="77" height="11" uuid="93fe3ab5-a6a9-4b73-ab93-16169ad3e541"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{alimento_cocina_nombre}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" pattern="h.mm a" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="89" y="0" width="28" height="11" uuid="ec31d7ed-8b3f-4ad9-a4c0-350622fd8290"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pedido_alimento_fecha}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToTallestObject" x="117" y="0" width="56" height="11" uuid="b7e91d0f-b2b6-40e7-9131-c2825b8a25f5"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="6"/>
+					</textElement>
+					<textFieldExpression><![CDATA[($F{pedido_alimento_estado}!=null?$F{pedido_alimento_estado}:"")+"\n"+($F{pedido_alimento_observacion}!=null?$F{pedido_alimento_observacion}:"")]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="18" splitType="Stretch">
+			<textField>
+				<reportElement x="-20" y="0" width="214" height="15" uuid="5de3a311-4c15-4e7c-a251-ca5581ad2972"/>
+				<box leftPadding="20">
+					<pen lineStyle="Dotted"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineStyle="Dotted"/>
+					<bottomPen lineStyle="Dotted"/>
+					<rightPen lineStyle="Dotted"/>
+				</box>
+				<textFieldExpression><![CDATA["Usr: "+ $F{usuario_id}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

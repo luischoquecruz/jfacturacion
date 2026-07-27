@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<!--
+    TODO define vocabulary identification
+    PUBLIC ID: -//vendor//vocabulary//EN
+    SYSTEM ID: http://server/path/FacturacionCodigos.dtd
+
+-->
+
+<!--
+    An example how to use this DTD from your XML document:
+
+    <?xml version="1.0"?>
+
+    <!DOCTYPE wsdl:definitions SYSTEM "FacturacionCodigos.dtd">
+
+    <wsdl:definitions>
+    ...
+    </wsdl:definitions>
+-->
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:definitions (wsdl:import|wsdl:service|wsdl:binding)*>
+<!ATTLIST wsdl:definitions
+    name CDATA #IMPLIED
+    targetNamespace CDATA #IMPLIED
+    xmlns:xsd CDATA #IMPLIED
+    xmlns:wsdl CDATA #IMPLIED
+    xmlns:tns CDATA #IMPLIED
+    xmlns:ns1 CDATA #IMPLIED
+    xmlns:ns2 CDATA #IMPLIED
+    xmlns:soap CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:import EMPTY>
+<!ATTLIST wsdl:import
+    location CDATA #IMPLIED
+    namespace CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:binding (wsdl:operation|soap:binding)*>
+<!ATTLIST wsdl:binding
+    name CDATA #IMPLIED
+    type CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT soap:binding EMPTY>
+<!ATTLIST soap:binding
+    style CDATA #IMPLIED
+    transport CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:operation (wsdl:input|soap:operation|wsdl:output)*>
+<!ATTLIST wsdl:operation
+    name CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT soap:operation EMPTY>
+<!ATTLIST soap:operation
+    soapAction CDATA #IMPLIED
+    style CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:input (soap:body)*>
+<!ATTLIST wsdl:input
+    name CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT soap:body EMPTY>
+<!ATTLIST soap:body
+    use CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:output (soap:body)*>
+<!ATTLIST wsdl:output
+    name CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:service (wsdl:port)*>
+<!ATTLIST wsdl:service
+    name CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT wsdl:port (soap:address)*>
+<!ATTLIST wsdl:port
+    binding CDATA #IMPLIED
+    name CDATA #IMPLIED
+  >
+
+<!--- Put your DTDDoc comment here. -->
+<!ELEMENT soap:address EMPTY>
+<!ATTLIST soap:address
+    location CDATA #IMPLIED
+  >

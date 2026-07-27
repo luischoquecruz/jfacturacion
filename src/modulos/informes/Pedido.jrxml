@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Pedido" pageWidth="213" pageHeight="283" columnWidth="173" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="84744773-8a6e-4c3e-991b-28f5beb32015">
+	<property name="ireport.zoom" value="4.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_pedido" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="casilleros" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+     pedido."fecha" AS pedido_fecha,
+     pedido."finalizado" AS pedido_finalizado,
+     pedido."anulado" AS pedido_anulado,
+     pedido."total" AS pedido_total,
+     pedido."descuento" AS pedido_descuento,
+     pedido."subtotal" AS pedido_subtotal,
+     pedido."efectivo" AS pedido_efectivo,
+     pedido."cambio" AS pedido_cambio,
+     pedido."tiquete" AS pedido_tiquete,
+     cliente."ci" AS cliente_ci,
+     cliente."nombre" AS cliente_nombre,
+     usuario."nombre" AS usuario_nombre,
+     pedido."id" AS pedido_id,
+     venta."descripcion" AS venta_descripcion,
+     venta."cantidad" AS venta_cantidad,
+     venta."precio" AS venta_precio,
+     venta."descuento" AS venta_descuento,
+     venta."subtotal" AS venta_subtotal,
+     venta."tipo" AS venta_tipo,
+     venta."hora" AS venta_hora,
+     usuario."id" AS usuario_id
+FROM
+     "public"."cliente" cliente INNER JOIN "public"."pedido" pedido ON cliente."ci" = pedido."ci_cliente"
+     INNER JOIN "public"."usuario" usuario ON pedido."id_usuario" = usuario."id"
+     INNER JOIN "public"."venta" venta ON pedido."id" = venta."id_pedido"
+WHERE
+     pedido."id" = $P{id_pedido}
+ORDER BY
+     venta."posicion" ASC]]>
+	</queryString>
+	<field name="pedido_fecha" class="java.sql.Timestamp"/>
+	<field name="pedido_finalizado" class="java.lang.Boolean"/>
+	<field name="pedido_anulado" class="java.lang.Boolean"/>
+	<field name="pedido_total" class="java.lang.Float"/>
+	<field name="pedido_descuento" class="java.lang.Float"/>
+	<field name="pedido_subtotal" class="java.lang.Float"/>
+	<field name="pedido_efectivo" class="java.lang.Float"/>
+	<field name="pedido_cambio" class="java.lang.Float"/>
+	<field name="pedido_tiquete" class="java.lang.Integer"/>
+	<field name="cliente_ci" class="java.lang.String"/>
+	<field name="cliente_nombre" class="java.lang.String"/>
+	<field name="usuario_nombre" class="java.lang.String"/>
+	<field name="pedido_id" class="java.lang.Integer"/>
+	<field name="venta_descripcion" class="java.lang.String"/>
+	<field name="venta_cantidad" class="java.lang.Float"/>
+	<field name="venta_precio" class="java.lang.Float"/>
+	<field name="venta_descuento" class="java.lang.Float"/>
+	<field name="venta_subtotal" class="java.lang.Float"/>
+	<field name="venta_tipo" class="java.lang.String"/>
+	<field name="venta_hora" class="java.sql.Time"/>
+	<field name="usuario_id" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="60" splitType="Stretch">
+			<rectangle radius="8">
+				<reportElement mode="Transparent" x="105" y="7" width="68" height="28" uuid="27397089-d03d-472d-b80f-97fc0bcfddbf"/>
+			</rectangle>
+			<textField>
+				<reportElement x="105" y="7" width="68" height="28" uuid="58a4f0d4-fde4-4a82-a539-18bc3a5a60e1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="24" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pedido_tiquete}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy HH:mm">
+				<reportElement x="0" y="20" width="100" height="13" uuid="63234034-36e7-4ff2-8917-4397dcf13d78"/>
+				<textElement>
+					<font fontName="Arial Narrow" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pedido_fecha}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="33" width="26" height="27" uuid="9ad88db7-f0b6-458b-a6a3-65fb376bbb97"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Sr(a):]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="26" y="33" width="147" height="27" uuid="3c3ce721-8940-40bd-a5b4-f57d0efa6116"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial Narrow"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cliente_nombre}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="15">
+			<frame>
+				<reportElement mode="Opaque" x="-20" y="0" width="214" height="15" backcolor="#333333" uuid="73cb83c6-d027-40a9-a1af-e659f8f5026e"/>
+				<staticText>
+					<reportElement x="125" y="0" width="18" height="15" forecolor="#FFFFFF" uuid="ee7e84bf-2685-4a28-b056-ba13d9115d0a"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<text><![CDATA[Hrs]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="38" y="0" width="87" height="15" forecolor="#FFFFFF" uuid="5174a942-8811-454d-98cd-527d50dd5bf5"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<text><![CDATA[DESCRIPCION]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="143" y="0" width="50" height="15" forecolor="#FFFFFF" uuid="97826c59-cfd6-4e0b-8072-154976507372"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<text><![CDATA[PRECIO-SUBT]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="20" y="0" width="18" height="15" forecolor="#FFFFFF" uuid="8e17d20c-f068-4b4c-a843-659fff4de037"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="8"/>
+					</textElement>
+					<text><![CDATA[CANT]]></text>
+				</staticText>
+			</frame>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<frame>
+				<reportElement stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="0" y="0" width="173" height="15" isRemoveLineWhenBlank="true" uuid="63e1a089-971d-4fa0-9d94-5f31a9de1ebb">
+					<printWhenExpression><![CDATA[!$F{venta_tipo}.equalsIgnoreCase("CASILLERO")]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Dotted"/>
+				</box>
+				<textField isStretchWithOverflow="true" pattern="HH:mm" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="105" y="0" width="18" height="14" uuid="170a74e5-ad5a-40bf-9883-601e897dccf3"/>
+					<box>
+						<bottomPen lineWidth="0.0" lineStyle="Dotted"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_hora}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement stretchType="RelativeToBandHeight" x="18" y="0" width="87" height="14" uuid="8831afb6-ecdf-4a1c-ac35-36b3136a7503"/>
+					<box leftPadding="2">
+						<bottomPen lineWidth="0.0" lineStyle="Dotted"/>
+					</box>
+					<textElement textAlignment="Justified" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_descripcion}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement stretchType="RelativeToBandHeight" x="123" y="0" width="25" height="14" uuid="8fe0cf1b-bdb1-4265-a759-e202167d6f6e"/>
+					<box>
+						<bottomPen lineWidth="0.0" lineStyle="Dotted"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_precio}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement stretchType="RelativeToBandHeight" x="148" y="0" width="25" height="14" uuid="1e92ab45-1e31-4a55-8b7a-88bd1749cf64"/>
+					<box>
+						<bottomPen lineWidth="0.0" lineStyle="Dotted"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_subtotal}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement stretchType="RelativeToBandHeight" x="0" y="1" width="18" height="14" uuid="2fbb0fbd-0a9b-4516-b6b7-d2267381bee6"/>
+					<box>
+						<bottomPen lineWidth="0.0" lineStyle="Dotted"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial Narrow" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{venta_cantidad}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<textField pattern="###0.0">
+				<reportElement x="144" y="5" width="29" height="20" uuid="b221fe5d-1919-4365-af05-568c4db4cd13"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial Narrow" isBold="true" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pedido_total}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="116" y="5" width="28" height="20" uuid="cfb81473-3de1-46d3-b1d9-df9b895f3cb7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[Total:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="5" width="116" height="20" uuid="cc2626e0-2f0b-46bc-bb0b-0f645958de62"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial Narrow" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{casilleros}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="-20" y="25" width="214" height="15" uuid="5de3a311-4c15-4e7c-a251-ca5581ad2972"/>
+				<box leftPadding="20">
+					<pen lineStyle="Dotted"/>
+					<topPen lineWidth="0.25" lineStyle="Solid"/>
+					<leftPen lineStyle="Dotted"/>
+					<bottomPen lineStyle="Dotted"/>
+					<rightPen lineStyle="Dotted"/>
+				</box>
+				<textFieldExpression><![CDATA["Usr: "+ $F{usuario_id}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
